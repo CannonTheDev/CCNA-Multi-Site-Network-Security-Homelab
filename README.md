@@ -63,14 +63,21 @@ The topology confirms the three city pairs. Controller output verifies local clo
 | Houston–Austin | HOU-R1 S0/0/1 | AUS-R1 S0/0/0 |
 | Dallas–Austin | DAL-R1 S0/0/1 | AUS-R1 S0/0/1 |
 
-## VLSM exercise · Houston
+## Houston VLSM plan
 
-Proposed address requirements include each gateway. Allocate the largest subnet first from 10.10.0.0/16.
+All seven subnets fit without overlap. Requirements include the gateway, which uses the first usable address. These are planned assignments. Device configuration and connectivity checks are pending.
 
-- Guest VLAN 60 needs 100 usable addresses. Six host bits give 62 usable addresses. Seven give 126, so reserve 10.10.0.0/25. Use 10.10.0.1 as the proposed gateway and 10.10.0.127 as the broadcast address.
-- IT VLAN 10 needs 50 usable addresses. Start at 10.10.0.128 and calculate the smallest suitable block, usable range and broadcast address.
+| VLAN | Required | Network | Gateway | Last usable | Broadcast |
+|---|---:|---|---|---|---|
+| 60 · Guest | 100 | 10.10.0.0/25 | 10.10.0.1 | 10.10.0.126 | 10.10.0.127 |
+| 10 · IT | 50 | 10.10.0.128/26 | 10.10.0.129 | 10.10.0.190 | 10.10.0.191 |
+| 40 · NOC | 40 | 10.10.0.192/26 | 10.10.0.193 | 10.10.0.254 | 10.10.0.255 |
+| 20 · HR | 25 | 10.10.1.0/27 | 10.10.1.1 | 10.10.1.30 | 10.10.1.31 |
+| 30 · Finance | 20 | 10.10.1.32/27 | 10.10.1.33 | 10.10.1.62 | 10.10.1.63 |
+| 50 · Servers | 12 | 10.10.1.64/28 | 10.10.1.65 | 10.10.1.78 | 10.10.1.79 |
+| 99 · Management | 10 | 10.10.1.80/28 | 10.10.1.81 | 10.10.1.94 | 10.10.1.95 |
 
-These are design exercises. No IP assignments have been verified.
+The next available address is 10.10.1.96. VLAN 999 parks unused ports and has no assigned subnet.
 
 ## Validation plan
 
