@@ -1,10 +1,10 @@
 # CCNA Lab 2 · Multi-Site Enterprise Network Security
 
-[Download the Packet Tracer checkpoint](./CCNA-Lab-02-Multi-Site-Enterprise-Network.pkt) · [Lab 1 — VLANs and access control](https://github.com/undefined)
+[Download the Packet Tracer checkpoint](./CCNA-Lab-02-Multi-Site-Enterprise-Network.pkt) · [Lab 1 — VLANs and access control](https://github.com/CannonTheDev/CCNA-Enterprise-Network-Homelab)
 
 Can Dallas still reach Houston through Austin if the direct WAN link fails? I’m building a three-site network in Cisco Packet Tracer 9.0.1 to test that question and check whether guest isolation holds after routing changes.
 
-**December 17, 2026 · Device placement verified.** The initial screenshot shows four Cisco 2911 routers and six Catalyst 2960-24TT switches with the display names below. No cables are visible. The saved project is an early checkpoint. Connectivity tests are pending.
+**December 17, 2026 · Physical layout verified.** The latest screenshot shows four Cisco 2911 routers, six Catalyst 2960-24TT switches and all 13 planned links. The downloadable project is an earlier device-placement checkpoint. Connectivity tests are pending.
 
 ## Planned topology
 
@@ -37,7 +37,8 @@ Each switch pair will use EtherChannel. The WAN triangle provides an alternate p
 - [x] Verify DAL-R1 with `show ip interface brief`. IOS detected `Serial0/0/0` and `Serial0/0/1`. Both were unassigned and administratively down with protocol down before cabling.
 - [x] Verify AUS-R1 with `show ip interface brief`. IOS detected `Serial0/0/0` and `Serial0/0/1` in slot 0. Both were unassigned and administratively down with protocol down.
 - [x] Confirm the Houston–Dallas, Houston–Austin and Dallas–Austin serial cables in the topology screenshot. All three links showed red status indicators.
-- [ ] Verify serial port numbers and DCE roles, then cable the LANs and ISP.
+- [x] Confirm three router-to-SW1 links, the Houston-to-ISP link and two SW1-to-SW2 cables per site. Amber indicators appear on redundant links before EtherChannel configuration.
+- [ ] Verify Ethernet and serial port assignments and identify the DCE end of each WAN link.
 - [ ] Size VLAN subnets with VLSM and configure SSH management
 - [ ] Configure VLANs, trunks, EtherChannel, spanning tree and inter-VLAN routing
 - [ ] Verify DHCP leases and DNS resolution at each site
