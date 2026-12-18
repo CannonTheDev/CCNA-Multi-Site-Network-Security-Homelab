@@ -130,6 +130,10 @@ The simulated Ethernet handoff uses 203.0.113.0/30 (255.255.255.252). The broadc
 
 Houston will use the adjacent ISP address, 203.0.113.2, as its default next hop. Interface assignments, reachability and routing remain to be verified in Packet Tracer.
 
+## Houston IOS baseline
+
+On December 18, I set the hostname to `HOU-R1`, disabled DNS lookup, enabled `service password-encryption` and configured an authorized-access MOTD banner. The prompt changed to `HOU-R1#` and `copy running-config startup-config` returned `[OK]`. The next check is to inspect the active configuration with `show running-config`. SSH setup is pending.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
