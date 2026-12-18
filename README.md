@@ -48,7 +48,9 @@ Each switch pair will use EtherChannel. The WAN triangle provides an alternate p
 
 ## Serial cabling and clocking
 
-**December 18 · Houston** — `show controllers serial 0/0/0` and `show controllers serial 0/0/1` both reported `DCE V.35, clock rate 2000000`. HOU-R1 supplies 2 Mbps clocking on each serial interface. Dallas and Austin controller roles and remote port assignments remain unverified.
+**December 18 · Houston** — `show controllers serial 0/0/0` and `show controllers serial 0/0/1` both reported `DCE V.35, clock rate 2000000`. HOU-R1 supplies 2 Mbps clocking on each serial interface. 
+
+**December 18 · Dallas** — `show controllers serial 0/0/0` reported `DTE V.35 TX and RX clocks detected`. Dallas S0/0/1, both Austin roles and remote port assignments remain unverified.
 
 All six serial interfaces appeared in IOS. The screenshot confirms the three city pairs. The port numbers and clocking roles below are planned. Check each interface with `show controllers serial 0/0/0` and `show controllers serial 0/0/1` on each site router.
 
