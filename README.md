@@ -36,7 +36,8 @@ Each switch pair will use EtherChannel. The WAN triangle provides an alternate p
 - [x] Verify HOU-R1 with `show ip interface brief`. Both `Serial0/0/0` and `Serial0/0/1` appeared with unassigned addresses, administratively down and protocol down before cabling.
 - [x] Verify DAL-R1 with `show ip interface brief`. IOS detected `Serial0/0/0` and `Serial0/0/1`. Both were unassigned and administratively down with protocol down before cabling.
 - [x] Verify AUS-R1 with `show ip interface brief`. IOS detected `Serial0/0/0` and `Serial0/0/1` in slot 0. Both were unassigned and administratively down with protocol down.
-- [ ] Cable the WAN and LAN links and record interface assignments
+- [x] Confirm the Houston–Dallas, Houston–Austin and Dallas–Austin serial cables in the topology screenshot. All three links showed red status indicators.
+- [ ] Verify serial port numbers and DCE roles, then cable the LANs and ISP.
 - [ ] Size VLAN subnets with VLSM and configure SSH management
 - [ ] Configure VLANs, trunks, EtherChannel, spanning tree and inter-VLAN routing
 - [ ] Verify DHCP leases and DNS resolution at each site
@@ -46,7 +47,7 @@ Each switch pair will use EtherChannel. The WAN triangle provides an alternate p
 
 ## Planned serial cabling
 
-All six serial interfaces appeared in IOS. Cabling and clocking remain unverified. Select Serial DCE and connect the first endpoint first.
+All six serial interfaces appeared in IOS. The screenshot confirms the three city pairs. The port numbers and clocking roles below are planned. Check each interface with `show controllers serial 0/0/0` and `show controllers serial 0/0/1` on each site router.
 
 | Link | First endpoint (DCE) | Second endpoint (DTE) |
 |---|---|---|
