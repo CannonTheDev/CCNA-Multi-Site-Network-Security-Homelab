@@ -40,7 +40,8 @@ Each switch pair will use EtherChannel. The WAN triangle provides an alternate p
 - [x] Confirm three router-to-SW1 links, the Houston-to-ISP link and two SW1-to-SW2 cables per site. Amber indicators appear on redundant links before EtherChannel configuration.
 - [x] Verify all six serial DCE/DTE roles
 - [ ] Confirm Ethernet port numbers and serial peer assignments
-- [ ] Size VLAN subnets with VLSM and configure SSH management
+- [x] Complete the addressing plan for 16 VLAN subnets, three intersite links and the ISP link
+- [ ] Configure SSH management
 - [ ] Configure VLANs, trunks, EtherChannel, spanning tree and inter-VLAN routing
 - [ ] Verify DHCP leases and DNS resolution at each site
 - [ ] Establish OSPF neighbors and configure NAT overload at Houston
@@ -117,6 +118,17 @@ Each /30 uses mask 255.255.255.252 and provides two usable addresses. The first 
 | Dallas–Austin | 10.255.0.8/30 | DAL-R1 10.255.0.9 | AUS-R1 10.255.0.10 | 10.255.0.11 |
 
 The next available /30 is 10.255.0.12/30. Interface configuration and reachability tests are pending.
+
+## ISP addressing plan
+
+The simulated Ethernet handoff uses 203.0.113.0/30 (255.255.255.252). The broadcast address is 203.0.113.3.
+
+| Device | Planned interface | IPv4 address |
+|---|---|---|
+| HOU-R1 | Gi0/1 | 203.0.113.1 |
+| ISP-R1 | Gi0/0 | 203.0.113.2 |
+
+Houston will use the adjacent ISP address, 203.0.113.2, as its default next hop. Interface assignments, reachability and routing remain to be verified in Packet Tracer.
 
 ## Validation plan
 
