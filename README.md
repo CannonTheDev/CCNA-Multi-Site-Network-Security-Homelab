@@ -32,7 +32,9 @@ Each switch pair will use EtherChannel. The WAN triangle provides an alternate p
 ## Build tracker
 
 - [x] Place and label all ten devices
-- [ ] Install one HWIC-2T in each site router and verify two serial interfaces per router
+- [x] Confirm the HWIC-2T in HOU-R1 slot eHWIC 0 by visual inspection of the Packet Tracer Physical tab (December 17, 2026)
+- [ ] Install an HWIC-2T in slot 0 on DAL-R1 and AUS-R1
+- [ ] Verify `Serial0/0/0` and `Serial0/0/1` on all three site routers with `show ip interface brief`
 - [ ] Cable the WAN and LAN links and record interface assignments
 - [ ] Size VLAN subnets with VLSM and configure SSH management
 - [ ] Configure VLANs, trunks, EtherChannel, spanning tree and inter-VLAN routing
