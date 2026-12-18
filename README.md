@@ -33,9 +33,10 @@ Each switch pair will use EtherChannel. The WAN triangle provides an alternate p
 
 - [x] Place and label all ten devices
 - [x] Confirm the HWIC-2T in HOU-R1 slot eHWIC 0 by visual inspection of the Packet Tracer Physical tab (December 17, 2026)
-- [ ] Install an HWIC-2T in slot 0 on DAL-R1 and AUS-R1
+- [ ] Install an HWIC-2T in slot 0 on AUS-R1
 - [x] Verify HOU-R1 with `show ip interface brief`. Both `Serial0/0/0` and `Serial0/0/1` appeared with unassigned addresses, administratively down and protocol down before cabling.
-- [ ] Verify both serial interfaces on DAL-R1 and AUS-R1 with `show ip interface brief`
+- [x] Verify DAL-R1 with `show ip interface brief`. IOS detected `Serial0/0/0` and `Serial0/0/1`. Both were unassigned and administratively down with protocol down before cabling.
+- [ ] Verify both serial interfaces on AUS-R1 with `show ip interface brief`
 - [ ] Cable the WAN and LAN links and record interface assignments
 - [ ] Size VLAN subnets with VLSM and configure SSH management
 - [ ] Configure VLANs, trunks, EtherChannel, spanning tree and inter-VLAN routing
