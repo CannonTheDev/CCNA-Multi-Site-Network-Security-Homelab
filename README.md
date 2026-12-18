@@ -33,10 +33,9 @@ Each switch pair will use EtherChannel. The WAN triangle provides an alternate p
 
 - [x] Place and label all ten devices
 - [x] Confirm the HWIC-2T in HOU-R1 slot eHWIC 0 by visual inspection of the Packet Tracer Physical tab (December 17, 2026)
-- [ ] Install an HWIC-2T in slot 0 on AUS-R1
 - [x] Verify HOU-R1 with `show ip interface brief`. Both `Serial0/0/0` and `Serial0/0/1` appeared with unassigned addresses, administratively down and protocol down before cabling.
 - [x] Verify DAL-R1 with `show ip interface brief`. IOS detected `Serial0/0/0` and `Serial0/0/1`. Both were unassigned and administratively down with protocol down before cabling.
-- [ ] Verify both serial interfaces on AUS-R1 with `show ip interface brief`
+- [x] Verify AUS-R1 with `show ip interface brief`. IOS detected `Serial0/0/0` and `Serial0/0/1` in slot 0. Both were unassigned and administratively down with protocol down.
 - [ ] Cable the WAN and LAN links and record interface assignments
 - [ ] Size VLAN subnets with VLSM and configure SSH management
 - [ ] Configure VLANs, trunks, EtherChannel, spanning tree and inter-VLAN routing
@@ -44,6 +43,16 @@ Each switch pair will use EtherChannel. The WAN triangle provides an alternate p
 - [ ] Establish OSPF neighbors and configure NAT overload at Houston
 - [ ] Test ACLs, guest isolation and switch port security
 - [ ] Run failure and recovery tests and record results
+
+## Planned serial cabling
+
+All six serial interfaces appeared in IOS. Cabling and clocking remain unverified. Select Serial DCE and connect the first endpoint first.
+
+| Link | First endpoint (DCE) | Second endpoint (DTE) |
+|---|---|---|
+| Houston–Dallas | HOU-R1 S0/0/0 | DAL-R1 S0/0/0 |
+| Houston–Austin | HOU-R1 S0/0/1 | AUS-R1 S0/0/0 |
+| Dallas–Austin | DAL-R1 S0/0/1 | AUS-R1 S0/0/1 |
 
 ## Validation plan
 
