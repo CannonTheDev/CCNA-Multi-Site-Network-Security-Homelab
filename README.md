@@ -46,7 +46,9 @@ Each switch pair will use EtherChannel. The WAN triangle provides an alternate p
 - [ ] Test ACLs, guest isolation and switch port security
 - [ ] Run failure and recovery tests and record results
 
-## Planned serial cabling
+## Serial cabling and clocking
+
+**December 18 · Houston** — `show controllers serial 0/0/0` reported `DCE V.35, clock rate 2000000`. HOU-R1 supplies clocking at 2 Mbps on this port. The remote endpoint and five remaining controller roles still need verification.
 
 All six serial interfaces appeared in IOS. The screenshot confirms the three city pairs. The port numbers and clocking roles below are planned. Check each interface with `show controllers serial 0/0/0` and `show controllers serial 0/0/1` on each site router.
 
