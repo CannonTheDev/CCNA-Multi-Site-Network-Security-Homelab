@@ -79,6 +79,19 @@ All seven subnets fit without overlap. Requirements include the gateway, which u
 
 The next available address is 10.10.1.96. VLAN 999 parks unused ports and has no assigned subnet.
 
+## Dallas VLSM plan
+
+The four planned subnets are contiguous and use the first usable address as the gateway. Host counts include the gateway. IT uses all 30 usable addresses in its /27. Device configuration is pending.
+
+| VLAN | Required | Network | Gateway | Last usable | Broadcast |
+|---|---:|---|---|---|---|
+| 60 · Guest | 75 | 10.20.0.0/25 | 10.20.0.1 | 10.20.0.126 | 10.20.0.127 |
+| 10 · IT | 30 | 10.20.0.128/27 | 10.20.0.129 | 10.20.0.158 | 10.20.0.159 |
+| 20 · HR | 20 | 10.20.0.160/27 | 10.20.0.161 | 10.20.0.190 | 10.20.0.191 |
+| 99 · Management | 10 | 10.20.0.192/28 | 10.20.0.193 | 10.20.0.206 | 10.20.0.207 |
+
+The next free address is 10.20.0.208.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
