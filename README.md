@@ -38,7 +38,8 @@ Each switch pair will use EtherChannel. The WAN triangle provides an alternate p
 - [x] Verify AUS-R1 with `show ip interface brief`. IOS detected `Serial0/0/0` and `Serial0/0/1` in slot 0. Both were unassigned and administratively down with protocol down.
 - [x] Confirm the Houston–Dallas, Houston–Austin and Dallas–Austin serial cables in the topology screenshot. All three links showed red status indicators.
 - [x] Confirm three router-to-SW1 links, the Houston-to-ISP link and two SW1-to-SW2 cables per site. Amber indicators appear on redundant links before EtherChannel configuration.
-- [ ] Verify Ethernet and serial port assignments and identify the DCE end of each WAN link.
+- [x] Verify all six serial DCE/DTE roles
+- [ ] Confirm Ethernet port numbers and serial peer assignments
 - [ ] Size VLAN subnets with VLSM and configure SSH management
 - [ ] Configure VLANs, trunks, EtherChannel, spanning tree and inter-VLAN routing
 - [ ] Verify DHCP leases and DNS resolution at each site
@@ -52,15 +53,24 @@ Each switch pair will use EtherChannel. The WAN triangle provides an alternate p
 
 **December 18 · Dallas** — `show controllers serial 0/0/0` reported `DTE V.35 TX and RX clocks detected`. `show controllers serial 0/0/1` reported `DCE V.35, clock rate 2000000`. Dallas supplies 2 Mbps clocking on S0/0/1. 
 
-**December 18 · Austin** — `show controllers serial 0/0/0` reported `DTE V.35 TX and RX clocks detected`. Five of six serial roles are verified. Austin S0/0/1 and remote port assignments remain unverified.
+**December 18 · Austin** — `show controllers serial 0/0/0` reported `DTE V.35 TX and RX clocks detected`. `show controllers serial 0/0/1` returned the same result. All six roles match the plan.
 
-All six serial interfaces appeared in IOS. The screenshot confirms the three city pairs. The port numbers and clocking roles below are planned. Check each interface with `show controllers serial 0/0/0` and `show controllers serial 0/0/1` on each site router.
+The topology confirms the three city pairs. Controller output verifies local clocking roles. The exact remote port pairings below still need confirmation.
 
 | Link | First endpoint (DCE) | Second endpoint (DTE) |
 |---|---|---|
 | Houston–Dallas | HOU-R1 S0/0/0 | DAL-R1 S0/0/0 |
 | Houston–Austin | HOU-R1 S0/0/1 | AUS-R1 S0/0/0 |
 | Dallas–Austin | DAL-R1 S0/0/1 | AUS-R1 S0/0/1 |
+
+## VLSM exercise · Houston
+
+Proposed address requirements include each gateway. Allocate the largest subnet first from 10.10.0.0/16.
+
+- Guest VLAN 60 needs 100 usable addresses. Six host bits give 62 usable addresses. Seven give 126, so reserve 10.10.0.0/25. Use 10.10.0.1 as the proposed gateway and 10.10.0.127 as the broadcast address.
+- IT VLAN 10 needs 50 usable addresses. Start at 10.10.0.128 and calculate the smallest suitable block, usable range and broadcast address.
+
+These are design exercises. No IP assignments have been verified.
 
 ## Validation plan
 
