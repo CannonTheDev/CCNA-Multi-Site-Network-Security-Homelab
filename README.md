@@ -106,6 +106,18 @@ Each subnet uses the smallest block that fits its required host count, including
 
 The next free address is 10.30.1.16. All five ranges are contiguous and non-overlapping. These are planned assignments pending device configuration.
 
+## WAN addressing plan
+
+Each /30 uses mask 255.255.255.252 and provides two usable addresses. The first named router gets the lower address by convention. Confirm the peer interfaces before applying these assignments.
+
+| Link | Network | First router | Second router | Broadcast |
+|---|---|---|---|---|
+| Houston–Dallas | 10.255.0.0/30 | HOU-R1 10.255.0.1 | DAL-R1 10.255.0.2 | 10.255.0.3 |
+| Houston–Austin | 10.255.0.4/30 | HOU-R1 10.255.0.5 | AUS-R1 10.255.0.6 | 10.255.0.7 |
+| Dallas–Austin | 10.255.0.8/30 | DAL-R1 10.255.0.9 | AUS-R1 10.255.0.10 | 10.255.0.11 |
+
+The next available /30 is 10.255.0.12/30. Interface configuration and reachability tests are pending.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
