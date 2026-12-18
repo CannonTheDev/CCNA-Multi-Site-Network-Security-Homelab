@@ -92,6 +92,20 @@ The four planned subnets are contiguous and use the first usable address as the 
 
 The next free address is 10.20.0.208.
 
+## Austin VLSM plan
+
+Each subnet uses the smallest block that fits its required host count, including the gateway. Finance requires 15 usable addresses, one more than a /28 provides. Its /27 ends at 10.30.0.255, so Management begins at 10.30.1.0.
+
+| VLAN | Required | Network | Mask | First usable (gateway) | Last usable | Broadcast | Usable |
+|---|---:|---|---|---|---|---|---:|
+| 60 · Guest | 110 | 10.30.0.0/25 | 255.255.255.128 | 10.30.0.1 | 10.30.0.126 | 10.30.0.127 | 126 |
+| 10 · IT | 45 | 10.30.0.128/26 | 255.255.255.192 | 10.30.0.129 | 10.30.0.190 | 10.30.0.191 | 62 |
+| 20 · HR | 28 | 10.30.0.192/27 | 255.255.255.224 | 10.30.0.193 | 10.30.0.222 | 10.30.0.223 | 30 |
+| 30 · Finance | 15 | 10.30.0.224/27 | 255.255.255.224 | 10.30.0.225 | 10.30.0.254 | 10.30.0.255 | 30 |
+| 99 · Management | 8 | 10.30.1.0/28 | 255.255.255.240 | 10.30.1.1 | 10.30.1.14 | 10.30.1.15 | 14 |
+
+The next free address is 10.30.1.16. All five ranges are contiguous and non-overlapping. These are planned assignments pending device configuration.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
