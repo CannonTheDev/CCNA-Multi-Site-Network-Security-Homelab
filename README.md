@@ -287,7 +287,9 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 
 **CDP verification** — AUS-SW1 identified AUS-SW2 (Catalyst 2960) on both links. Fa0/23 connects to Fa0/23 and Fa0/24 connects to Fa0/24. 
 
-**Austin baseline** — AUS-SW1 reported LACP `Po1(SU)` with `Fa0/23(P)` and `Fa0/24(P)`. The 802.1Q trunk used native VLAN 1. VLANs 10, 20, 30, 60 and 99 were allowed, active, forwarding and unpruned. VLAN 99 (10.30.1.2) changed from up/down to up/up. All five probes to AUS-SW2 (10.30.1.3) received replies. Member failure and recovery tests are pending.
+**Austin baseline** — AUS-SW1 reported LACP `Po1(SU)` with `Fa0/23(P)` and `Fa0/24(P)`. The 802.1Q trunk used native VLAN 1. VLANs 10, 20, 30, 60 and 99 were allowed, active, forwarding and unpruned. VLAN 99 (10.30.1.2) changed from up/down to up/up. All five probes to AUS-SW2 (10.30.1.3) received replies. 
+
+**Austin single-link test** — AUS-SW1 showed LACP `Po1(SU)` with `Fa0/23(D)` and `Fa0/24(P)`. All five probes to AUS-SW2 (10.30.1.3) received replies with only Fa0/24 bundled. Restoration of Fa0/23 and post-recovery connectivity remain to be verified.
 
 ## Validation plan
 
