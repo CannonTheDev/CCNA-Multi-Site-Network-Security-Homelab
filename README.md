@@ -168,6 +168,10 @@ On December 18, ISP-R1 reported SSH 2.0, a 60-second authentication timeout and 
 
 **Configuration checkpoint · 10/10 devices** — All four routers and six switches showed the expected SSH and VTY settings. Live login tests await management addressing.
 
+## Houston VLAN verification
+
+**HOU-SW1 · Initial check** — `show vlan brief` listed VLANs 10 (IT), 20 (HR), 30 (FINANCE) and 40 (NOC) as active. VLANs 50 (SERVERS), 60 (GUEST), 99 (MANAGEMENT) and 999 (PARKING_LOT) were missing. All 24 FastEthernet and both GigabitEthernet ports remained in VLAN 1. The next check is to create the four missing VLANs and repeat `show vlan brief` before assigning ports.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
