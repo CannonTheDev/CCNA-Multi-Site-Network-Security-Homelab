@@ -174,6 +174,8 @@ On December 18, ISP-R1 reported SSH 2.0, a 60-second authentication timeout and 
 
 **HOU-SW1 · Resolved** — After adding VLANs 50, 60, 99 and 999, the startup configuration save returned `[OK]`. A second `show vlan brief` confirmed all eight planned VLANs active with the correct names. All 26 physical ports still appeared under VLAN 1. Access port assignments and trunking remain pending.
 
+**HOU-SW2 · VLANs verified** — `show vlan brief` confirmed all eight planned VLANs active with the same names as HOU-SW1. VLAN 1 still contained Fa0/1–24 and Gi0/1–2. The screenshot did not show a save confirmation. Access port assignments and trunk verification remain pending.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
