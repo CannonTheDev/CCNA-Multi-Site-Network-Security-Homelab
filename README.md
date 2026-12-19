@@ -190,16 +190,20 @@ On December 18, ISP-R1 reported SSH 2.0, a 60-second authentication timeout and 
 
 **VLAN creation verified on all six switches.** Houston has eight planned VLANs per switch, Dallas five and Austin six. This check establishes VLAN presence only. Access port membership, trunks and endpoint connectivity still need testing.
 
-## Houston endpoint plan
+## Houston endpoint placement
 
-Start with two IT PCs on different switches to test VLAN 10 across the inter-switch link. Use copper straight-through cables from each PC's FastEthernet0 port.
+The topology screenshot shows 10 PCs and two servers connected across the two Houston switches. Each switch serves one PC per department and one server. The port numbers below are planned. Verify cable endpoints in Packet Tracer before assigning access VLANs.
 
-| PC | Switch | Proposed access port | VLAN |
+| Port | HOU-SW1 | HOU-SW2 | VLAN |
 |---|---|---|---|
-| HOU-IT-PC1 | HOU-SW1 | Fa0/1 | 10 |
-| HOU-IT-PC2 | HOU-SW2 | Fa0/1 | 10 |
+| Fa0/1 | HOU-IT-PC1 | HOU-IT-PC2 | 10 |
+| Fa0/2 | HOU-HR-PC1 | HOU-HR-PC2 | 20 |
+| Fa0/3 | HOU-FIN-PC1 | HOU-FIN-PC2 | 30 |
+| Fa0/4 | HOU-NOC-PC1 | HOU-NOC-PC2 | 40 |
+| Fa0/5 | HOU-SRV01 | HOU-SRV02 | 50 |
+| Fa0/6 | HOU-GUEST-PC1 | HOU-GUEST-PC2 | 60 |
 
-Verify Fa0/1 under VLAN 10 on both switches before testing. Reserve Fa0/23–24 for EtherChannel.
+Reserve Fa0/23–24 for the planned EtherChannel. IP connectivity and VLAN membership remain untested.
 
 ## Validation plan
 
