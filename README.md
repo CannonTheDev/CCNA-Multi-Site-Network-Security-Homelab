@@ -205,6 +205,8 @@ The topology screenshot shows 10 PCs and two servers connected across the two Ho
 
 Reserve Fa0/23–24 for the planned EtherChannel. IP connectivity and VLAN membership remain untested.
 
+**HOU-SW1 port check** — The first page of `show interfaces status` showed Fa0/1–6 connected in VLAN 1 at 100 Mbps, full duplex. Fa0/7–21 showed `notconnect`. Output paused at Fa0/21. The remaining ports and individual cable destinations still need verification.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
