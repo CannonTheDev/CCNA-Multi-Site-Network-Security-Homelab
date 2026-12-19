@@ -244,6 +244,8 @@ Proposed static switch virtual interface addresses use the next two usable addre
 
 Verify the configured address first. The VLAN 99 interface may remain down until an active port forwards VLAN 99. Test gateway reachability and SSH after trunking and routing are in place.
 
+**HOU-SW1 configuration** — The CLI accepted 10.10.1.82/28 on Vlan99, `no shutdown` and default gateway 10.10.1.81. IOS reported the interface state up. Earlier filename parsing errors preceded the configuration. The final `copy running-config startup-config` returned `[OK]`. Line protocol status, gateway reachability and SSH remain to be verified.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
