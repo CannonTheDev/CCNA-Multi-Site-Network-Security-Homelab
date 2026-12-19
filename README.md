@@ -44,11 +44,13 @@ Each switch pair will use EtherChannel. The WAN triangle provides an alternate p
 - [x] Verify SSHv2 and VTY 0–4 settings on all four routers
 - [x] Verify SSHv2, VTY and console settings on all six switches
 - [ ] Test remote SSH login and Telnet rejection after management addressing
-- [ ] Configure VLANs, trunks, EtherChannel, spanning tree and inter-VLAN routing
+- [x] Verify VLANs, inter-switch trunks and LACP EtherChannel at all three sites
+- [ ] Verify spanning-tree roles and configure router-facing trunks and inter-VLAN routing
 - [ ] Verify DHCP leases and DNS resolution at each site
 - [ ] Establish OSPF neighbors and configure NAT overload at Houston
 - [ ] Test ACLs, guest isolation and switch port security
-- [ ] Run failure and recovery tests and record results
+- [x] Test EtherChannel member failure and recovery at all three sites
+- [ ] Test WAN failure and recovery after OSPF configuration
 
 ## Serial cabling and clocking
 
