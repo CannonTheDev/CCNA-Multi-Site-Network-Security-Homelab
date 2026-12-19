@@ -295,6 +295,10 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 
 **Three-site result** — Each switch pair demonstrated management reachability with a single member and both members bundled after recovery. These tests cover local switch redundancy. WAN failover remains untested.
 
+## Houston router-on-a-stick
+
+**Physical uplink verified** — HOU-R1 reported Gi0/0 up/up with no IP address. CDP confirmed the neighbor as HOU-SW1 (2960) on Gi0/1. The startup configuration save returned `[OK]`. The router-facing trunk, tagged gateway subinterfaces and inter-VLAN connectivity remain to be verified.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
