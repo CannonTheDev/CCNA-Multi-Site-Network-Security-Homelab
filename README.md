@@ -182,6 +182,10 @@ On December 18, ISP-R1 reported SSH 2.0, a 60-second authentication timeout and 
 
 **DAL-SW2** — `show vlan brief` confirmed the same five active VLANs as DAL-SW1 (10 IT, 20 HR, 60 GUEST, 99 MANAGEMENT and 999 PARKING_LOT). Fa0/1–24 and Gi0/1–2 still belonged to VLAN 1. Access port and trunk configuration remain pending.
 
+## Austin VLAN verification
+
+**AUS-SW1** — `show vlan brief` confirmed all six planned VLANs active with the expected names (10 IT, 20 HR, 30 FINANCE, 60 GUEST, 99 MANAGEMENT and 999 PARKING_LOT). Fa0/1–24 and Gi0/1–2 remained in VLAN 1 before access port and trunk configuration.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
