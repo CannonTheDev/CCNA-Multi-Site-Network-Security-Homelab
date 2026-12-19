@@ -155,6 +155,8 @@ On December 18, ISP-R1 reported SSH 2.0, a 60-second authentication timeout and 
 
 **HOU-SW1 · December 18** — The startup configuration save returned `[OK]`. SSH 2.0 reported a 60-second authentication timeout and three retries. Both VTY groups (0–4 and 5–15) require local login, accept only SSH and disconnect idle sessions after five minutes. Console 0 also uses local login and a five-minute idle timeout, with synchronous logging enabled. Management VLAN addressing and live login tests are pending.
 
+**HOU-SW2 · December 18** — The save returned `[OK]`. SSH 2.0 showed a 60-second authentication timeout and three retries. VTY 0–4 and 5–15 both showed local login, SSH-only transport and five-minute idle timeouts. Console 0 showed local login, synchronous logging and a five-minute idle timeout. Both Houston switches now match. Remote login testing awaits management addressing.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
