@@ -186,6 +186,21 @@ On December 18, ISP-R1 reported SSH 2.0, a 60-second authentication timeout and 
 
 **AUS-SW1** — `show vlan brief` confirmed all six planned VLANs active with the expected names (10 IT, 20 HR, 30 FINANCE, 60 GUEST, 99 MANAGEMENT and 999 PARKING_LOT). Fa0/1–24 and Gi0/1–2 remained in VLAN 1 before access port and trunk configuration.
 
+**AUS-SW2** — All six planned VLANs matched AUS-SW1 and were active. Fa0/1–24 and Gi0/1–2 remained in VLAN 1.
+
+**VLAN creation verified on all six switches.** Houston has eight planned VLANs per switch, Dallas five and Austin six. This check establishes VLAN presence only. Access port membership, trunks and endpoint connectivity still need testing.
+
+## Houston endpoint plan
+
+Start with two IT PCs on different switches to test VLAN 10 across the inter-switch link. Use copper straight-through cables from each PC's FastEthernet0 port.
+
+| PC | Switch | Proposed access port | VLAN |
+|---|---|---|---|
+| HOU-IT-PC1 | HOU-SW1 | Fa0/1 | 10 |
+| HOU-IT-PC2 | HOU-SW2 | Fa0/1 | 10 |
+
+Verify Fa0/1 under VLAN 10 on both switches before testing. Reserve Fa0/23–24 for EtherChannel.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
