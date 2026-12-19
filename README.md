@@ -285,7 +285,9 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 
 ## Austin EtherChannel
 
-**CDP verification** — AUS-SW1 identified AUS-SW2 (Catalyst 2960) on both links. Fa0/23 connects to Fa0/23 and Fa0/24 connects to Fa0/24. The planned LACP Port-channel1 will carry VLANs 10, 20, 30, 60 and 99. Bundling, trunk forwarding, management connectivity and failover remain unverified.
+**CDP verification** — AUS-SW1 identified AUS-SW2 (Catalyst 2960) on both links. Fa0/23 connects to Fa0/23 and Fa0/24 connects to Fa0/24. 
+
+**Austin baseline** — AUS-SW1 reported LACP `Po1(SU)` with `Fa0/23(P)` and `Fa0/24(P)`. The 802.1Q trunk used native VLAN 1. VLANs 10, 20, 30, 60 and 99 were allowed, active, forwarding and unpruned. VLAN 99 (10.30.1.2) changed from up/down to up/up. All five probes to AUS-SW2 (10.30.1.3) received replies. Member failure and recovery tests are pending.
 
 ## Validation plan
 
