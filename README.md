@@ -266,7 +266,14 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 
 **Management ping troubleshooting** — Both attempts targeted `10.0.1.83` and returned 0/5 each. HOU-SW2 uses `10.10.1.83`. The first corrected ping from HOU-SW1 to `10.10.1.83` returned `..!!!` (3/5, 60%). The first two probes timed out and the last three received replies. The cause of the timeouts is unconfirmed. The repeat ping from HOU-SW1 to `10.10.1.83` returned `!!!!!` (5/5, 100%). This establishes the pre-failure baseline. 
 
-**December 19 · Single-link test** — HOU-SW1 showed `Po1(SU)`, `Fa0/23(D)` and `Fa0/24(P)`. With Fa0/23 down, the first ping to 10.10.1.83 returned `..!!!` (3/5). The last three replies confirm reachability over the remaining member. The test does not establish uninterrupted service or the cause of the two timeouts. The follow-up ping from HOU-SW1 to 10.10.1.83 returned `!!!!!` (5/5). The retry screenshot shows the ping only. The preceding summary is the latest direct evidence of member state. Restoration of Fa0/23 and post-recovery connectivity remain to be verified.
+**December 19 · Single-link test** — HOU-SW1 showed `Po1(SU)`, `Fa0/23(D)` and `Fa0/24(P)`. With Fa0/23 down, the first ping to 10.10.1.83 returned `..!!!` (3/5). The last three replies confirm reachability over the remaining member. The test does not establish uninterrupted service or the cause of the two timeouts. The follow-up ping from HOU-SW1 to 10.10.1.83 returned `!!!!!` (5/5). The retry screenshot shows the ping only. The preceding summary is the latest direct evidence of member state. **Recovery verified** — HOU-SW1 again showed `Po1(SU)` with LACP and both `Fa0/23(P)` and `Fa0/24(P)`. All five pings to HOU-SW2 at 10.10.1.83 succeeded after restoration.
+
+| Houston test | Replies |
+|---|---|
+| Baseline | 5/5 |
+| Fa0/23 down, first test | 3/5 |
+| Follow-up before restoration | 5/5 |
+| Both members bundled again | 5/5 |
 
 ## Validation plan
 
