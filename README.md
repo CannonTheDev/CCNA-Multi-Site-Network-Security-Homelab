@@ -264,7 +264,7 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 
 **HOU-SW1 LACP verified** — `show etherchannel summary` reported `Po1(SU)` with protocol `LACP` and members `Fa0/23(P) Fa0/24(P)`. The Layer 2 port-channel is in use and both links are bundled. **Trunk verified on HOU-SW1** — Po1 showed 802.1Q trunking with native VLAN 1. VLANs 10, 20, 30, 40, 50, 60 and 99 were allowed, active, forwarding and unpruned.
 
-**Management ping troubleshooting** — Both attempts targeted `10.0.1.83` and returned 0/5 each. HOU-SW2 uses `10.10.1.83`. The first corrected ping from HOU-SW1 to `10.10.1.83` returned `..!!!` (3/5, 60%). The first two probes timed out and the last three received replies. The cause of the timeouts is unconfirmed. Recheck VLAN 99 and repeat the ping to establish a baseline before testing member-link failover.
+**Management ping troubleshooting** — Both attempts targeted `10.0.1.83` and returned 0/5 each. HOU-SW2 uses `10.10.1.83`. The first corrected ping from HOU-SW1 to `10.10.1.83` returned `..!!!` (3/5, 60%). The first two probes timed out and the last three received replies. The cause of the timeouts is unconfirmed. The repeat ping from HOU-SW1 to `10.10.1.83` returned `!!!!!` (5/5, 100%). This establishes the pre-failure baseline. Single-member operation and recovery remain untested.
 
 ## Validation plan
 
