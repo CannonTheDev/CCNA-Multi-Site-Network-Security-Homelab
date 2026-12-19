@@ -205,7 +205,7 @@ The topology screenshot shows 10 PCs and two servers connected across the two Ho
 
 Reserve Fa0/23–24 for the planned EtherChannel. IP connectivity and VLAN membership remain untested.
 
-**HOU-SW1 port check** — The first page of `show interfaces status` showed Fa0/1–6 connected in VLAN 1 at 100 Mbps, full duplex. Fa0/7–21 showed `notconnect`. Output paused at Fa0/21. The remaining ports and individual cable destinations still need verification.
+**HOU-SW1 port check** — The complete `show interfaces status` output showed Fa0/1–6 and Fa0/23–24 connected at 100 Mbps, full duplex. Fa0/7–22 and Gi0/1–2 showed `notconnect`. All 26 ports were in VLAN 1. The planned router uplink on Gi0/1 has no active link, consistent with the earlier shutdown on HOU-R1 Gi0/0. Confirm cable destinations separately. Reserve Fa0/23–24 and both Gigabit ports during endpoint configuration.
 
 ## Validation plan
 
