@@ -303,7 +303,7 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 
 **Initial VLAN 99 pings** — HOU-R1 received `..!!!` (3/5) from both HOU-SW1 (10.10.1.82) and HOU-SW2 (10.10.1.83). The first two probes to each switch timed out. The cause remains unconfirmed. Repeat both pings to check for persistent loss. These tests cover management reachability within VLAN 99 only.
 
-**Houston trunk verification** — HOU-SW1 returned `[OK]` after saving. Both Gi0/1 (to HOU-R1) and Po1 (to HOU-SW2) showed 802.1Q trunking with native VLAN 1. VLANs 10, 20, 30, 40, 50, 60 and 99 were allowed, active, forwarding and unpruned on both trunks. Repeat router pings and inter-VLAN endpoint tests remain pending.
+**Houston trunk verification** — HOU-SW1 returned `[OK]` after saving. Both Gi0/1 (to HOU-R1) and Po1 (to HOU-SW2) showed 802.1Q trunking with native VLAN 1. VLANs 10, 20, 30, 40, 50, 60 and 99 were allowed, active, forwarding and unpruned on both trunks. **Repeat management tests** — HOU-R1 received 5/5 replies from 10.10.1.82 and 5/5 from 10.10.1.83. Both ARP entries remained on Gi0/0.99. This verifies management connectivity within VLAN 99. The next test uses HOU-IT-PC1 and HOU-HR-PC2 to check routing between VLANs 10 and 20 across the switch pair.
 
 **Houston ARP verification** — `show ip arp` on HOU-R1 showed distinct MAC addresses for HOU-SW1 (10.10.1.82) and HOU-SW2 (10.10.1.83) on GigabitEthernet0/0.99. Both entries were two minutes old. The table confirms address resolution, but the cause of the earlier ping timeouts remains unconfirmed.
 
