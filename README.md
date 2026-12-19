@@ -176,6 +176,10 @@ On December 18, ISP-R1 reported SSH 2.0, a 60-second authentication timeout and 
 
 **HOU-SW2 · VLANs verified** — `show vlan brief` confirmed all eight planned VLANs active with the same names as HOU-SW1. VLAN 1 still contained Fa0/1–24 and Gi0/1–2. The screenshot did not show a save confirmation. Access port assignments and trunk verification remain pending.
 
+## Dallas VLAN verification
+
+**DAL-SW1** — `show vlan brief` showed all five planned VLANs active with the expected names. VLAN 10 is IT, 20 is HR, 60 is GUEST, 99 is MANAGEMENT and 999 is PARKING_LOT. All 26 physical ports (Fa0/1–24 and Gi0/1–2) remained in VLAN 1 before access port and trunk configuration.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
