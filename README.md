@@ -41,7 +41,8 @@ Each switch pair will use EtherChannel. The WAN triangle provides an alternate p
 - [x] Verify all six serial DCE/DTE roles
 - [ ] Confirm Ethernet port numbers and serial peer assignments
 - [x] Complete the addressing plan for 16 VLAN subnets, three intersite links and the ISP link
-- [ ] Configure SSH management
+- [x] Verify SSHv2 and VTY 0–4 settings on all four routers
+- [ ] Configure switch SSH management and test remote access
 - [ ] Configure VLANs, trunks, EtherChannel, spanning tree and inter-VLAN routing
 - [ ] Verify DHCP leases and DNS resolution at each site
 - [ ] Establish OSPF neighbors and configure NAT overload at Houston
@@ -145,6 +146,10 @@ On December 18, DAL-R1 returned `[OK]` after copying the running configuration t
 ## Austin SSH verification
 
 On December 18, AUS-R1 reported SSH 2.0, a 60-second authentication timeout and three retries. VTY lines 0–4 showed `exec-timeout 5 0`, `login local` and `transport input ssh`. All three site routers now show the same SSH and VTY settings. The Austin screenshot did not show the startup configuration save. Remote SSH login and Telnet rejection tests remain pending.
+
+## ISP router SSH verification
+
+On December 18, ISP-R1 reported SSH 2.0, a 60-second authentication timeout and three retries. VTY lines 0–4 showed `exec-timeout 5 0`, `login local` and `transport input ssh`. All four routers match on these settings. The ISP screenshot did not show a startup configuration save. Remote login and Telnet rejection tests are pending.
 
 ## Validation plan
 
