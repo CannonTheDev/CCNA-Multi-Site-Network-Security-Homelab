@@ -203,11 +203,11 @@ The topology screenshot shows 10 PCs and two servers connected across the two Ho
 | Fa0/5 | HOU-SRV01 | HOU-SRV02 | 50 |
 | Fa0/6 | HOU-GUEST-PC1 | HOU-GUEST-PC2 | 60 |
 
-Reserve Fa0/23–24 for the planned EtherChannel. IP connectivity and VLAN membership remain untested.
+Reserve Fa0/23–24 for the planned EtherChannel. HOU-SW2 access VLAN membership and IP connectivity remain unverified.
 
 **HOU-SW1 port check** — The complete `show interfaces status` output showed Fa0/1–6 and Fa0/23–24 connected at 100 Mbps, full duplex. Fa0/7–22 and Gi0/1–2 showed `notconnect`. All 26 ports were in VLAN 1. The planned router uplink on Gi0/1 has no active link, consistent with the earlier shutdown on HOU-R1 Gi0/0. Confirm cable destinations separately. Reserve Fa0/23–24 and both Gigabit ports during endpoint configuration.
 
-**HOU-SW1 access port commands** — The two CLI captures show access mode, VLAN assignments, PortFast and BPDU Guard commands for Fa0/1–6 in VLANs 10, 20, 30, 40, 50 and 60 respectively. The second capture confirms BPDU Guard on Fa0/5 and the guest configuration on Fa0/6. The session ended at the global configuration prompt in the screenshot. Saving and checking VLAN membership remain pending.
+**HOU-SW1 access port commands** — The two CLI captures show access mode, VLAN assignments, PortFast and BPDU Guard commands for Fa0/1–6 in VLANs 10, 20, 30, 40, 50 and 60 respectively. The second capture confirms BPDU Guard on Fa0/5 and the guest configuration on Fa0/6. A follow-up `show vlan brief` confirmed Fa0/1–6 in VLANs 10, 20, 30, 40, 50 and 60 respectively. Fa0/7–24 and Gi0/1–2 remained in VLAN 1. VLANs 99 and 999 had no assigned ports. The save confirmation for these changes was outside the capture.
 
 ## Validation plan
 
