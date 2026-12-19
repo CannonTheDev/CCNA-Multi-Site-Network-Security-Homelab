@@ -223,7 +223,7 @@ The topology screenshot confirms six Dallas PCs with green link indicators. DAL-
 
 ## Austin endpoint plan
 
-The topology shows all eight Austin PCs cabled, with one IT, HR, Finance and Guest PC per switch. This brings the lab to 24 PCs, two servers, six switches and four routers. The AUS-SW2 ends of the Finance and Guest links appeared amber at capture time. Recheck forwarding after convergence. AUS-SW1 `show vlan brief` confirmed Fa0/1 in VLAN 10, Fa0/2 in VLAN 20, Fa0/3 in VLAN 30 and Fa0/6 in VLAN 60. VLANs 99 and 999 had no assigned ports. AUS-SW2 access assignments remain pending.
+The topology shows all eight Austin PCs cabled, with one IT, HR, Finance and Guest PC per switch. This brings the lab to 24 PCs, two servers, six switches and four routers. The AUS-SW2 ends of the Finance and Guest links appeared amber at capture time. Recheck forwarding after convergence. AUS-SW1 `show vlan brief` confirmed Fa0/1 in VLAN 10, Fa0/2 in VLAN 20, Fa0/3 in VLAN 30 and Fa0/6 in VLAN 60. VLANs 99 and 999 had no assigned ports. The AUS-SW2 prompt and VLAN table confirmed the same four assignments. All 26 planned access ports across six switches now match their VLANs. End-to-end connectivity remains untested.
 
 | Port | AUS-SW1 | AUS-SW2 | VLAN |
 |---|---|---|---|
@@ -231,6 +231,18 @@ The topology shows all eight Austin PCs cabled, with one IT, HR, Finance and Gue
 | Fa0/2 | AUS-HR-PC1 | AUS-HR-PC2 | 20 |
 | Fa0/3 | AUS-FIN-PC1 | AUS-FIN-PC2 | 30 |
 | Fa0/6 | AUS-GUEST-PC1 | AUS-GUEST-PC2 | 60 |
+
+## VLAN 99 management plan
+
+Proposed static switch virtual interface addresses use the next two usable addresses after each planned router gateway. Reserve all three addresses at each site from dynamic allocation.
+
+| Site | Subnet | Gateway | SW1 | SW2 |
+|---|---|---|---|---|
+| Houston | 10.10.1.80/28 | 10.10.1.81 | 10.10.1.82 | 10.10.1.83 |
+| Dallas | 10.20.0.192/28 | 10.20.0.193 | 10.20.0.194 | 10.20.0.195 |
+| Austin | 10.30.1.0/28 | 10.30.1.1 | 10.30.1.2 | 10.30.1.3 |
+
+Verify the configured address first. The VLAN 99 interface may remain down until an active port forwards VLAN 99. Test gateway reachability and SSH after trunking and routing are in place.
 
 ## Validation plan
 
