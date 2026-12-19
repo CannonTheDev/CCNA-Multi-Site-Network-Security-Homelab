@@ -136,7 +136,7 @@ On December 18, I set the hostname to `HOU-R1`, disabled DNS lookup, enabled `se
 
 ### Houston SSH verification
 
-On December 18, HOU-R1 returned `[OK]` after saving the running configuration to startup configuration. The subsequent `show ip ssh` output confirmed SSH version 2.0, a 60-second authentication timeout and three authentication retries. VTY restrictions, idle timeout and a remote login remain to be verified.
+On December 18, HOU-R1 returned `[OK]` after saving the running configuration to startup configuration. The subsequent `show ip ssh` output confirmed SSH version 2.0, a 60-second authentication timeout and three authentication retries. The router generated a 2048-bit RSA key pair. The final `show running-config | section line vty` output confirmed local authentication (`login local`), SSH-only inbound access (`transport input ssh`) and a five-minute idle timeout (`exec-timeout 5 0`) on VTY lines 0–4. Remote SSH login and Telnet rejection tests remain pending.
 
 ## Validation plan
 
