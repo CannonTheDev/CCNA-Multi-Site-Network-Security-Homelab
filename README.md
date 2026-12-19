@@ -142,6 +142,10 @@ On December 18, HOU-R1 returned `[OK]` after saving the running configuration to
 
 On December 18, DAL-R1 returned `[OK]` after copying the running configuration to startup configuration. `show ip ssh` confirmed SSH 2.0, a 60-second authentication timeout and three retries. On VTY lines 0–4, `show running-config | section line vty` confirmed local authentication, SSH-only inbound access and a five-minute idle timeout. Remote SSH login and Telnet rejection tests remain pending.
 
+## Austin SSH verification
+
+On December 18, AUS-R1 reported SSH 2.0, a 60-second authentication timeout and three retries. VTY lines 0–4 showed `exec-timeout 5 0`, `login local` and `transport input ssh`. All three site routers now show the same SSH and VTY settings. The Austin screenshot did not show the startup configuration save. Remote SSH login and Telnet rejection tests remain pending.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
