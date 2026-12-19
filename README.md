@@ -213,7 +213,7 @@ Reserve Fa0/23–24 for the planned EtherChannel. Both switches match the planne
 
 ## Dallas endpoint plan
 
-The topology screenshot confirms six Dallas PCs with green link indicators. DAL-SW1 connects to the three PC1 endpoints and DAL-SW2 connects to the three PC2 endpoints. Each switch serves IT, HR and Guest. Port numbers and VLAN membership below are planned and await verification.
+The topology screenshot confirms six Dallas PCs with green link indicators. DAL-SW1 connects to the three PC1 endpoints and DAL-SW2 connects to the three PC2 endpoints. Each switch serves IT, HR and Guest. The DAL-SW1 `show vlan brief` output confirmed Fa0/1 in VLAN 10 (IT), Fa0/2 in VLAN 20 (HR) and Fa0/6 in VLAN 60 (GUEST). VLANs 99 and 999 had no assigned ports. DAL-SW2 membership and physical cable destinations remain to be verified.
 
 | Port | DAL-SW1 | DAL-SW2 | VLAN |
 |---|---|---|---|
