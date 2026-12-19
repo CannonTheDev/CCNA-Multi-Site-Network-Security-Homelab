@@ -297,7 +297,9 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 
 ## Houston router-on-a-stick
 
-**Physical uplink verified** — HOU-R1 reported Gi0/0 up/up with no IP address. CDP confirmed the neighbor as HOU-SW1 (2960) on Gi0/1. The startup configuration save returned `[OK]`. The router-facing trunk, tagged gateway subinterfaces and inter-VLAN connectivity remain to be verified.
+**Physical uplink verified** — HOU-R1 reported Gi0/0 up/up with no IP address. CDP confirmed the neighbor as HOU-SW1 (2960) on Gi0/1. The startup configuration save returned `[OK]`. 
+
+**Houston gateway check** — All seven Gi0/0 subinterfaces showed the planned addresses and up/up status. The save returned `[OK]`. The first page of `show ip route` displayed six connected networks (VLANs 60, 10, 40, 20, 30 and 50) and five local /32 routes. The output paused at the server subnet. Confirm the remaining local and management routes, Gi0/1 trunk forwarding and endpoint connectivity separately.
 
 ## Validation plan
 
