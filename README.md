@@ -223,7 +223,7 @@ The topology screenshot confirms six Dallas PCs with green link indicators. DAL-
 
 ## Austin endpoint plan
 
-The topology shows all eight Austin PCs cabled, with one IT, HR, Finance and Guest PC per switch. This brings the lab to 24 PCs, two servers, six switches and four routers. The AUS-SW2 ends of the Finance and Guest links appeared amber at capture time. Recheck forwarding after convergence. The port numbers and VLANs below are planned pending verification.
+The topology shows all eight Austin PCs cabled, with one IT, HR, Finance and Guest PC per switch. This brings the lab to 24 PCs, two servers, six switches and four routers. The AUS-SW2 ends of the Finance and Guest links appeared amber at capture time. Recheck forwarding after convergence. AUS-SW1 `show vlan brief` confirmed Fa0/1 in VLAN 10, Fa0/2 in VLAN 20, Fa0/3 in VLAN 30 and Fa0/6 in VLAN 60. VLANs 99 and 999 had no assigned ports. AUS-SW2 access assignments remain pending.
 
 | Port | AUS-SW1 | AUS-SW2 | VLAN |
 |---|---|---|---|
