@@ -161,6 +161,8 @@ On December 18, ISP-R1 reported SSH 2.0, a 60-second authentication timeout and 
 
 **DAL-SW1 · December 18** — The startup configuration save returned `[OK]`. SSH 2.0 reported a 60-second authentication timeout and three retries. Both VTY groups (0–4 and 5–15) use local login, SSH-only transport and five-minute idle timeouts. Console 0 uses local login, synchronous logging and a five-minute idle timeout. Both Dallas switches now match. Remote login testing remains pending.
 
+**AUS-SW1 · December 18** — The startup configuration save returned `[OK]`. SSH 2.0 reported a 60-second authentication timeout and three retries. VTY groups 0–4 and 5–15 both require local login, accept only SSH and disconnect idle sessions after five minutes. Console 0 uses local login, synchronous logging and a five-minute idle timeout. Remote access testing remains pending.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
