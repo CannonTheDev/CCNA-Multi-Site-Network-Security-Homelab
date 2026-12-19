@@ -275,6 +275,10 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 | Follow-up before restoration | 5/5 |
 | Both members bundled again | 5/5 |
 
+## Dallas EtherChannel
+
+**CDP verification** — DAL-SW1 identified DAL-SW2 (Catalyst 2960) on both links. Fa0/23 connects to Fa0/23 and Fa0/24 connects to Fa0/24. The planned LACP Port-channel1 will carry VLANs 10, 20, 60 and 99. Bundling, trunk forwarding, management connectivity and failover tests remain pending.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
