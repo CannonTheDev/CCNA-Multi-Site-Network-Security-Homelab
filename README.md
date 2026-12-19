@@ -248,6 +248,8 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 
 **HOU-SW2 management check** — The running configuration confirmed `ip default-gateway 10.10.1.81`. The filtered `show ip interface brief | include Vlan99` output confirmed 10.10.1.83 with status up and protocol down. Both Houston SVIs show up/down before trunking. Recheck after VLAN 99 is forwarding and test reachability between switches.
 
+**DAL-SW1 management check** — The CLI accepted 10.20.0.194/28 on VLAN 99 and the startup configuration save returned `[OK]`. The filtered interface output confirmed 10.20.0.194 with status up and protocol down. The running configuration confirmed gateway 10.20.0.193. Recheck the line protocol after VLAN 99 is forwarding.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
