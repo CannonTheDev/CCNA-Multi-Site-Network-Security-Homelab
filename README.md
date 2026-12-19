@@ -223,7 +223,7 @@ The topology screenshot confirms six Dallas PCs with green link indicators. DAL-
 
 ## Austin endpoint plan
 
-Connect each PC’s FastEthernet0 port to the listed switch port using a copper straight-through cable. Placement and VLAN assignments are pending.
+The topology shows all eight Austin PCs cabled, with one IT, HR, Finance and Guest PC per switch. This brings the lab to 24 PCs, two servers, six switches and four routers. The AUS-SW2 ends of the Finance and Guest links appeared amber at capture time. Recheck forwarding after convergence. The port numbers and VLANs below are planned pending verification.
 
 | Port | AUS-SW1 | AUS-SW2 | VLAN |
 |---|---|---|---|
