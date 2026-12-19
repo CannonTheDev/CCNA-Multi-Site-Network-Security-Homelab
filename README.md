@@ -213,7 +213,7 @@ Reserve Fa0/23–24 for the planned EtherChannel. Both switches match the planne
 
 ## Dallas endpoint plan
 
-Use one PC per department on each switch. The proposed ports follow Houston's numbering. Placement and configuration are pending.
+The topology screenshot confirms six Dallas PCs with green link indicators. DAL-SW1 connects to the three PC1 endpoints and DAL-SW2 connects to the three PC2 endpoints. Each switch serves IT, HR and Guest. Port numbers and VLAN membership below are planned and await verification.
 
 | Port | DAL-SW1 | DAL-SW2 | VLAN |
 |---|---|---|---|
