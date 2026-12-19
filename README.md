@@ -301,6 +301,8 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 
 **Houston gateway check** — All seven Gi0/0 subinterfaces showed the planned addresses and up/up status. The save returned `[OK]`. The first page of `show ip route` displayed six connected networks (VLANs 60, 10, 40, 20, 30 and 50) and five local /32 routes. The output paused at the server subnet. Confirm the remaining local and management routes, Gi0/1 trunk forwarding and endpoint connectivity separately.
 
+**Initial VLAN 99 pings** — HOU-R1 received `..!!!` (3/5) from both HOU-SW1 (10.10.1.82) and HOU-SW2 (10.10.1.83). The first two probes to each switch timed out. The cause remains unconfirmed. Repeat both pings to check for persistent loss. These tests cover management reachability within VLAN 99 only.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
