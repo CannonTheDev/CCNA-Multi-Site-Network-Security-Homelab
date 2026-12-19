@@ -132,7 +132,11 @@ Houston will use the adjacent ISP address, 203.0.113.2, as its default next hop.
 
 ## Houston IOS baseline
 
-On December 18, I set the hostname to `HOU-R1`, disabled DNS lookup, enabled `service password-encryption` and configured an authorized-access MOTD banner. The prompt changed to `HOU-R1#` and `copy running-config startup-config` returned `[OK]`. The visible portion of `show running-config` confirms the MOTD banner and `clock rate 2000000` on both serial ports. Gi0/0–2, S0/0/0, S0/0/1 and Vlan1 were shut down with no IP addresses. VTY 0–4 showed `login`. SSH setup and remote access testing are pending. The global DNS lookup and password obfuscation settings were outside the screenshot.
+On December 18, I set the hostname to `HOU-R1`, disabled DNS lookup, enabled `service password-encryption` and configured an authorized-access MOTD banner. The prompt changed to `HOU-R1#` and `copy running-config startup-config` returned `[OK]`. The visible portion of `show running-config` confirms the MOTD banner and `clock rate 2000000` on both serial ports. Gi0/0–2, S0/0/0, S0/0/1 and Vlan1 were shut down with no IP addresses. VTY 0–4 showed `login`. At this stage, SSH setup was pending. The global DNS lookup and password obfuscation settings were outside the screenshot.
+
+### Houston SSH verification
+
+On December 18, HOU-R1 returned `[OK]` after saving the running configuration to startup configuration. The subsequent `show ip ssh` output confirmed SSH version 2.0, a 60-second authentication timeout and three authentication retries. VTY restrictions, idle timeout and a remote login remain to be verified.
 
 ## Validation plan
 
