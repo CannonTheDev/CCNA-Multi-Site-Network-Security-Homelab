@@ -279,7 +279,9 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 
 **CDP verification** — DAL-SW1 identified DAL-SW2 (Catalyst 2960) on both links. Fa0/23 connects to Fa0/23 and Fa0/24 connects to Fa0/24. 
 
-**Dallas baseline** — DAL-SW1 reported LACP `Po1(SU)` with `Fa0/23(P)` and `Fa0/24(P)`. The 802.1Q trunk used native VLAN 1 and showed VLANs 10, 20, 60 and 99 allowed, active, forwarding and unpruned. VLAN 99 (10.20.0.194) changed from up/down to up/up. Pings to DAL-SW2 (10.20.0.195) returned 3/5 and then 5/5. The cause of the first two timeouts is unconfirmed. Member-link failure and recovery tests are pending.
+**Dallas baseline** — DAL-SW1 reported LACP `Po1(SU)` with `Fa0/23(P)` and `Fa0/24(P)`. The 802.1Q trunk used native VLAN 1 and showed VLANs 10, 20, 60 and 99 allowed, active, forwarding and unpruned. VLAN 99 (10.20.0.194) changed from up/down to up/up. Pings to DAL-SW2 (10.20.0.195) returned 3/5 and then 5/5. The cause of the first two timeouts is unconfirmed. 
+
+**Dallas single-link test** — DAL-SW1 reported `Po1(SU)` with `Fa0/23(P)` and `Fa0/24(D)`. All five probes to DAL-SW2 (10.20.0.195) received replies while Fa0/24 was down. Restoring Fa0/24 and verifying both members remain pending.
 
 ## Validation plan
 
