@@ -258,6 +258,12 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 
 **Pre-trunk baseline** — All six switches showed their planned management IP and default gateway. All six VLAN 99 interfaces were up/down. Before bundling the Houston links, verify both physical peers with `show cdp neighbors`. After trunking, recheck VLAN 99 and test each site's switch pair locally.
 
+## Houston EtherChannel
+
+**CDP verification** — On HOU-SW1, `show cdp neighbors` identified HOU-SW2 (2960) on both links. Local Fa0/23 connects to remote Fa0/23 and local Fa0/24 connects to remote Fa0/24.
+
+The plan is to use LACP active on both ends for Port-channel1, trunking VLANs 10, 20, 30, 40, 50, 60 and 99. Verify both members are bundled, VLAN 99 is forwarding and the switch management addresses can reach each other. These tests are pending.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
