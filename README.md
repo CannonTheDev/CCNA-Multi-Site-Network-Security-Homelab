@@ -289,7 +289,9 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 
 **Austin baseline** — AUS-SW1 reported LACP `Po1(SU)` with `Fa0/23(P)` and `Fa0/24(P)`. The 802.1Q trunk used native VLAN 1. VLANs 10, 20, 30, 60 and 99 were allowed, active, forwarding and unpruned. VLAN 99 (10.30.1.2) changed from up/down to up/up. All five probes to AUS-SW2 (10.30.1.3) received replies. 
 
-**Austin single-link test** — AUS-SW1 showed LACP `Po1(SU)` with `Fa0/23(D)` and `Fa0/24(P)`. All five probes to AUS-SW2 (10.30.1.3) received replies with only Fa0/24 bundled. Restoration of Fa0/23 and post-recovery connectivity remain to be verified.
+**Austin single-link test** — AUS-SW1 showed LACP `Po1(SU)` with `Fa0/23(D)` and `Fa0/24(P)`. All five probes to AUS-SW2 (10.30.1.3) received replies with only Fa0/24 bundled. **Recovery verified** — AUS-SW1 reported `Po1(SU)` with `Fa0/23(P)` and `Fa0/24(P)`. All five post-restoration pings to 10.30.1.3 received replies.
+
+**Three-site result** — Each switch pair demonstrated management reachability with a single member and both members bundled after recovery. These tests cover local switch redundancy. WAN failover remains untested.
 
 ## Validation plan
 
