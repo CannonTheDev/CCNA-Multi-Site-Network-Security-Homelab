@@ -254,6 +254,10 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 
 **AUS-SW2 management check** — VLAN 99 was configured with 10.30.1.3/28 and the startup configuration save returned `[OK]`. The interface output confirmed 10.30.1.3 with status up and protocol down. The running configuration confirmed gateway 10.30.1.1. Recheck the protocol after VLAN 99 is forwarding.
 
+**AUS-SW1 management check** — The startup configuration save returned `[OK]`. VLAN 99 showed 10.30.1.2 with status up and protocol down. The running configuration confirmed gateway 10.30.1.1.
+
+**Pre-trunk baseline** — All six switches showed their planned management IP and default gateway. All six VLAN 99 interfaces were up/down. Before bundling the Houston links, verify both physical peers with `show cdp neighbors`. After trunking, recheck VLAN 99 and test each site's switch pair locally.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
