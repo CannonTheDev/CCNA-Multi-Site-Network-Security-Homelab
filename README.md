@@ -207,7 +207,7 @@ Reserve Fa0/23–24 for the planned EtherChannel. IP connectivity and VLAN membe
 
 **HOU-SW1 port check** — The complete `show interfaces status` output showed Fa0/1–6 and Fa0/23–24 connected at 100 Mbps, full duplex. Fa0/7–22 and Gi0/1–2 showed `notconnect`. All 26 ports were in VLAN 1. The planned router uplink on Gi0/1 has no active link, consistent with the earlier shutdown on HOU-R1 Gi0/0. Confirm cable destinations separately. Reserve Fa0/23–24 and both Gigabit ports during endpoint configuration.
 
-**HOU-SW1 access port configuration in progress** — The CLI capture shows access mode, VLAN assignment, PortFast and BPDU Guard commands on Fa0/1–4 for VLANs 10, 20, 30 and 40 respectively. Fa0/5 shows access VLAN 50 and the start of the PortFast warning. The capture ends before BPDU Guard on Fa0/5, Fa0/6, the save and VLAN membership verification.
+**HOU-SW1 access port commands** — The two CLI captures show access mode, VLAN assignments, PortFast and BPDU Guard commands for Fa0/1–6 in VLANs 10, 20, 30, 40, 50 and 60 respectively. The second capture confirms BPDU Guard on Fa0/5 and the guest configuration on Fa0/6. The session ended at the global configuration prompt in the screenshot. Saving and checking VLAN membership remain pending.
 
 ## Validation plan
 
