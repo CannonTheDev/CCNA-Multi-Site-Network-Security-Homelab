@@ -213,13 +213,24 @@ Reserve Fa0/23–24 for the planned EtherChannel. Both switches match the planne
 
 ## Dallas endpoint plan
 
-The topology screenshot confirms six Dallas PCs with green link indicators. DAL-SW1 connects to the three PC1 endpoints and DAL-SW2 connects to the three PC2 endpoints. Each switch serves IT, HR and Guest. The DAL-SW1 `show vlan brief` output confirmed Fa0/1 in VLAN 10 (IT), Fa0/2 in VLAN 20 (HR) and Fa0/6 in VLAN 60 (GUEST). VLANs 99 and 999 had no assigned ports. DAL-SW2 membership and physical cable destinations remain to be verified.
+The topology screenshot confirms six Dallas PCs with green link indicators. DAL-SW1 connects to the three PC1 endpoints and DAL-SW2 connects to the three PC2 endpoints. Each switch serves IT, HR and Guest. The DAL-SW1 `show vlan brief` output confirmed Fa0/1 in VLAN 10 (IT), Fa0/2 in VLAN 20 (HR) and Fa0/6 in VLAN 60 (GUEST). VLANs 99 and 999 had no assigned ports. The DAL-SW2 output confirmed the same three assignments. All six Dallas access VLAN assignments match the plan. The VLAN tables do not verify physical cable destinations.
 
 | Port | DAL-SW1 | DAL-SW2 | VLAN |
 |---|---|---|---|
 | Fa0/1 | DAL-IT-PC1 | DAL-IT-PC2 | 10 |
 | Fa0/2 | DAL-HR-PC1 | DAL-HR-PC2 | 20 |
 | Fa0/6 | DAL-GUEST-PC1 | DAL-GUEST-PC2 | 60 |
+
+## Austin endpoint plan
+
+Connect each PC’s FastEthernet0 port to the listed switch port using a copper straight-through cable. Placement and VLAN assignments are pending.
+
+| Port | AUS-SW1 | AUS-SW2 | VLAN |
+|---|---|---|---|
+| Fa0/1 | AUS-IT-PC1 | AUS-IT-PC2 | 10 |
+| Fa0/2 | AUS-HR-PC1 | AUS-HR-PC2 | 20 |
+| Fa0/3 | AUS-FIN-PC1 | AUS-FIN-PC2 | 30 |
+| Fa0/6 | AUS-GUEST-PC1 | AUS-GUEST-PC2 | 60 |
 
 ## Validation plan
 
