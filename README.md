@@ -246,6 +246,8 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 
 **HOU-SW1 configuration** — The CLI accepted 10.10.1.82/28 on Vlan99, `no shutdown` and default gateway 10.10.1.81. IOS reported the interface state up. Earlier filename parsing errors preceded the configuration. The final `copy running-config startup-config` returned `[OK]`. `show ip interface brief` confirmed Vlan99 at 10.10.1.82 with status up and protocol down. The running configuration confirmed `ip default-gateway 10.10.1.81`. Fa0/23 and Fa0/24 were up/up, but their prior VLAN table showed VLAN 1. Recheck Vlan99 after a trunk forwards VLAN 99. Gateway reachability and remote SSH remain untested.
 
+**HOU-SW2 gateway check** — The corrected `show running-config | include default-gateway` command confirmed `ip default-gateway 10.10.1.81`. The interface output stopped at Fa0/21. The VLAN 99 address and line protocol still need verification.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
