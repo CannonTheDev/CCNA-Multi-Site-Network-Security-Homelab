@@ -252,6 +252,8 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 
 **DAL-SW2 management check** — VLAN 99 was configured with 10.20.0.195/28 and the startup configuration save returned `[OK]`. The interface output confirmed 10.20.0.195 with status up and protocol down. The running configuration confirmed gateway 10.20.0.193. Both Dallas switches showed up/down before trunking. Recheck once VLAN 99 is forwarding.
 
+**AUS-SW2 management check** — VLAN 99 was configured with 10.30.1.3/28 and the startup configuration save returned `[OK]`. The interface output confirmed 10.30.1.3 with status up and protocol down. The running configuration confirmed gateway 10.30.1.1. Recheck the protocol after VLAN 99 is forwarding.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
