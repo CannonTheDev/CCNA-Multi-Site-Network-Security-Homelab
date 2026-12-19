@@ -180,6 +180,8 @@ On December 18, ISP-R1 reported SSH 2.0, a 60-second authentication timeout and 
 
 **DAL-SW1** — `show vlan brief` showed all five planned VLANs active with the expected names. VLAN 10 is IT, 20 is HR, 60 is GUEST, 99 is MANAGEMENT and 999 is PARKING_LOT. All 26 physical ports (Fa0/1–24 and Gi0/1–2) remained in VLAN 1 before access port and trunk configuration.
 
+**DAL-SW2** — `show vlan brief` confirmed the same five active VLANs as DAL-SW1 (10 IT, 20 HR, 60 GUEST, 99 MANAGEMENT and 999 PARKING_LOT). Fa0/1–24 and Gi0/1–2 still belonged to VLAN 1. Access port and trunk configuration remain pending.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
