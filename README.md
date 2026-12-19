@@ -42,7 +42,8 @@ Each switch pair will use EtherChannel. The WAN triangle provides an alternate p
 - [ ] Confirm Ethernet port numbers and serial peer assignments
 - [x] Complete the addressing plan for 16 VLAN subnets, three intersite links and the ISP link
 - [x] Verify SSHv2 and VTY 0–4 settings on all four routers
-- [ ] Configure switch SSH management and test remote access
+- [x] Verify SSHv2, VTY and console settings on all six switches
+- [ ] Test remote SSH login and Telnet rejection after management addressing
 - [ ] Configure VLANs, trunks, EtherChannel, spanning tree and inter-VLAN routing
 - [ ] Verify DHCP leases and DNS resolution at each site
 - [ ] Establish OSPF neighbors and configure NAT overload at Houston
@@ -162,6 +163,10 @@ On December 18, ISP-R1 reported SSH 2.0, a 60-second authentication timeout and 
 **DAL-SW1 · December 18** — The startup configuration save returned `[OK]`. SSH 2.0 reported a 60-second authentication timeout and three retries. Both VTY groups (0–4 and 5–15) use local login, SSH-only transport and five-minute idle timeouts. Console 0 uses local login, synchronous logging and a five-minute idle timeout. Both Dallas switches now match. Remote login testing remains pending.
 
 **AUS-SW1 · December 18** — The startup configuration save returned `[OK]`. SSH 2.0 reported a 60-second authentication timeout and three retries. VTY groups 0–4 and 5–15 both require local login, accept only SSH and disconnect idle sessions after five minutes. Console 0 uses local login, synchronous logging and a five-minute idle timeout. Remote access testing remains pending.
+
+**AUS-SW2 · December 18** — The startup configuration save returned `[OK]`. SSH 2.0 reported a 60-second authentication timeout and three retries. Both VTY groups (0–4 and 5–15) showed local login, SSH-only transport and a five-minute idle timeout. Console 0 showed synchronous logging, local login and a five-minute idle timeout.
+
+**Configuration checkpoint · 10/10 devices** — All four routers and six switches showed the expected SSH and VTY settings. Live login tests await management addressing.
 
 ## Validation plan
 
