@@ -151,6 +151,10 @@ On December 18, AUS-R1 reported SSH 2.0, a 60-second authentication timeout and 
 
 On December 18, ISP-R1 reported SSH 2.0, a 60-second authentication timeout and three retries. VTY lines 0–4 showed `exec-timeout 5 0`, `login local` and `transport input ssh`. All four routers match on these settings. The ISP screenshot did not show a startup configuration save. Remote login and Telnet rejection tests are pending.
 
+## Switch management verification
+
+**HOU-SW1 · December 18** — The startup configuration save returned `[OK]`. SSH 2.0 reported a 60-second authentication timeout and three retries. Both VTY groups (0–4 and 5–15) require local login, accept only SSH and disconnect idle sessions after five minutes. Console 0 also uses local login and a five-minute idle timeout, with synchronous logging enabled. Management VLAN addressing and live login tests are pending.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
