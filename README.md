@@ -262,7 +262,7 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 
 **CDP verification** — On HOU-SW1, `show cdp neighbors` identified HOU-SW2 (2960) on both links. Local Fa0/23 connects to remote Fa0/23 and local Fa0/24 connects to remote Fa0/24.
 
-The plan is to use LACP active on both ends for Port-channel1, trunking VLANs 10, 20, 30, 40, 50, 60 and 99. Verify both members are bundled, VLAN 99 is forwarding and the switch management addresses can reach each other. These tests are pending.
+**HOU-SW1 LACP verified** — `show etherchannel summary` reported `Po1(SU)` with protocol `LACP` and members `Fa0/23(P) Fa0/24(P)`. The Layer 2 port-channel is in use and both links are bundled. Trunk forwarding for VLANs 10, 20, 30, 40, 50, 60 and 99, management reachability and member-link failover remain to be tested.
 
 ## Validation plan
 
