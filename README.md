@@ -377,6 +377,10 @@ Houston learned all nine branch VLAN prefixes with administrative distance 110 a
 
 **WAN recovery on HOU-R1** — Both serial interfaces returned to up/up and both neighbors (Dallas 2.2.2.2 and Austin 3.3.3.3) showed FULL. All four Dallas LAN routes returned to 10.255.0.2 on Serial0/0/0 at cost 65. After recovery, HOU-IT-PC1 received 4/4 replies from Dallas (7 ms minimum, 13 ms average, 23 ms maximum). The original three-hop path returned: 10.10.0.129 → 10.255.0.2 → 10.20.0.130.
 
+### Phase 8 — Server connectivity
+
+HOU-SRV01 received 4/4 replies from each gateway (Houston 10.10.1.65, Dallas 10.20.0.129 and Austin 10.30.0.129). Both ping attempts to the planned HOU-SRV02 address 10.10.1.67 returned 0/4. Verify HOU-SRV02 addressing and VLAN 50 connectivity before testing DNS resolution.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
