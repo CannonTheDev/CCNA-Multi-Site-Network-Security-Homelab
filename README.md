@@ -355,7 +355,9 @@ No default route was installed. DAL-R1 returned `[OK]` after saving. Initial VLA
 | Dallas (2.2.2.2) | 10.255.0.2 | Serial0/0/0 | 4 |
 | Austin (3.3.3.3) | 10.255.0.6 | Serial0/0/1 | 5 |
 
-Houston learned all nine branch VLAN prefixes with administrative distance 110 and cost 65. The Dallas–Austin link (10.255.0.8/30) had two equal-cost next hops, 10.255.0.2 and 10.255.0.6, at cost 128. Direct Dallas–Austin adjacency, end-to-end forwarding and WAN failover still require verification.
+Houston learned all nine branch VLAN prefixes with administrative distance 110 and cost 65. The Dallas–Austin link (10.255.0.8/30) had two equal-cost next hops, 10.255.0.2 and 10.255.0.6, at cost 128. Dallas subsequently confirmed the direct Dallas–Austin adjacency.
+
+**DAL-R1** — Both neighbors were FULL. Houston (1.1.1.1) appeared via 10.255.0.1 on Serial0/0/0 and Austin (3.3.3.3) via 10.255.0.10 on Serial0/0/1. Dallas learned all seven Houston and five Austin VLAN routes at cost 65. The Houston–Austin WAN subnet (10.255.0.4/30) had two equal-cost paths via those same next hops at cost 128. Austin's local routing table, intercity endpoint connectivity and WAN failover remain to be verified.
 
 ## Validation plan
 
