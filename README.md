@@ -332,7 +332,7 @@ No default route was installed. DAL-R1 returned `[OK]` after saving. Initial VLA
 
 **Physical uplink verified** — AUS-R1 showed Gi0/0 up/up with no IP address. CDP confirmed AUS-SW1 (2960) on Gi0/1. The startup configuration save returned `[OK]`. All five planned gateways on Gi0/0.10, .20, .30, .60 and .99 showed up/up. The routing table listed five connected networks and five local /32 routes.
 
-**Austin management check** — AUS-R1 received 3/5 replies from each switch (10.30.1.2 and 10.30.1.3). Each test began with two timeouts. Both addresses appeared in the ARP table on Gi0/0.99. The timeout cause remains unconfirmed. AUS-R1 received 5/5 replies from each switch on retest (10/10 total). The trunk command was run on AUS-R1, so verification of Gi0/1 on AUS-SW1 and endpoint tests remain pending.
+**Austin management check** — AUS-R1 received 3/5 replies from each switch (10.30.1.2 and 10.30.1.3). Each test began with two timeouts. Both addresses appeared in the ARP table on Gi0/0.99. The timeout cause remains unconfirmed. AUS-R1 received 5/5 replies from each switch on retest (10/10 total). AUS-SW1 confirmed 802.1Q trunking on Gi0/1 and Po1 with native VLAN 1. Both trunks showed VLANs 10, 20, 30, 60 and 99 allowed, active, forwarding and unpruned. The planned bidirectional test pairs AUS-IT-PC1 (10.30.0.130/26) and AUS-HR-PC2 (10.30.0.194/27). Endpoint results remain pending.
 
 ## Validation plan
 
