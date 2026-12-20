@@ -338,6 +338,10 @@ No default route was installed. DAL-R1 returned `[OK]` after saving. Initial VLA
 
 **Austin HR-to-IT baseline** — AUS-HR-PC2 received 4/4 replies from AUS-IT-PC1 (10.30.0.130). Traceroute showed 10.30.0.193 (HR gateway) at hop 1 and 10.30.0.130 at hop 2. The IT and HR test hosts at each of the three sites have now demonstrated bidirectional ICMP reachability within their respective sites before ACLs.
 
+## WAN interface verification
+
+**HOU-R1** — `show ip interface brief` confirmed Serial0/0/0 at 10.255.0.1 and Serial0/0/1 at 10.255.0.5. Both showed down/down with no administrative shutdown. Recheck after enabling the branch interfaces and verify the serial peer mappings before OSPF.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
