@@ -363,7 +363,7 @@ Houston learned all nine branch VLAN prefixes with administrative distance 110 a
 
 **Routing checkpoint** — All three routers showed two FULL neighbors and all expected remote VLAN routes. Branch passive-interface verification and WAN failover remain pending.
 
-**Initial intercity endpoint test** — Both Dallas (10.20.0.130) and Austin (10.30.0.130) returned 0/4 replies. The capture did not show the source PC name, IP settings or traceroutes. The follow-up `ipconfig` showed FastEthernet0 at 10.10.0.130 with mask 255.255.255.192 and gateway 10.10.0.129, matching the Houston IT plan. Local gateway reachability and intercity traces still need checking for this test.
+**Initial intercity endpoint test** — Both Dallas (10.20.0.130) and Austin (10.30.0.130) returned 0/4 replies. The capture did not show the source PC name, IP settings or traceroutes. The follow-up `ipconfig` showed FastEthernet0 at 10.10.0.130 with mask 255.255.255.192 and gateway 10.10.0.129, matching the Houston IT plan. Follow-up pings returned 0/4 each from the Houston IT gateway (10.10.0.129), Dallas WAN (10.255.0.2), Dallas IT gateway (10.20.0.129) and Dallas IT PC (10.20.0.130). The local gateway test does not require OSPF. Confirm the source device, ARP resolution and VLAN 10 path before troubleshooting WAN routing. Root cause remains open.
 
 ## Validation plan
 
