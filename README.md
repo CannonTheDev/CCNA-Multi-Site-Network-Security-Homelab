@@ -344,7 +344,18 @@ No default route was installed. DAL-R1 returned `[OK]` after saving. Initial VLA
 
 **DAL-R1** — Serial0/0/0 (10.255.0.2) showed up/up. All five probes to HOU-R1 (10.255.0.1) succeeded with 7/12/17 ms minimum/average/maximum round-trip time. Serial0/0/1 (10.255.0.9) showed down/down before Austin activation. The CDP table had no entries at capture time. Repeat discovery to verify physical peers. The ping tested the directly connected WAN link only.
 
-**AUS-R1** — Serial0/0/0 (10.255.0.6) and Serial0/0/1 (10.255.0.10) both showed up/up. Austin reached Houston (10.255.0.5) and Dallas (10.255.0.9) with 5/5 replies each. CDP showed no entries at capture time. All three WAN pairs have now passed direct peer pings in one direction. OSPF adjacencies and remote LAN reachability remain untested.
+**AUS-R1** — Serial0/0/0 (10.255.0.6) and Serial0/0/1 (10.255.0.10) both showed up/up. Austin reached Houston (10.255.0.5) and Dallas (10.255.0.9) with 5/5 replies each. CDP showed no entries at capture time. All three WAN pairs have now passed direct peer pings in one direction. Remote LAN reachability requires separate endpoint tests.
+
+## OSPF Area 0
+
+**HOU-R1** — Process 1 reported router ID 1.1.1.1, one normal area and all seven Houston VLAN subinterfaces passive. Both serial neighbors reached FULL.
+
+| Neighbor | Peer address | Houston interface | Remote VLAN routes |
+|---|---|---|---|
+| Dallas (2.2.2.2) | 10.255.0.2 | Serial0/0/0 | 4 |
+| Austin (3.3.3.3) | 10.255.0.6 | Serial0/0/1 | 5 |
+
+Houston learned all nine branch VLAN prefixes with administrative distance 110 and cost 65. The Dallas–Austin link (10.255.0.8/30) had two equal-cost next hops, 10.255.0.2 and 10.255.0.6, at cost 128. Direct Dallas–Austin adjacency, end-to-end forwarding and WAN failover still require verification.
 
 ## Validation plan
 
