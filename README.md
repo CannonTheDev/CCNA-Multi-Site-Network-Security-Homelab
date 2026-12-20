@@ -307,6 +307,8 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 
 **Houston ARP verification** — `show ip arp` on HOU-R1 showed distinct MAC addresses for HOU-SW1 (10.10.1.82) and HOU-SW2 (10.10.1.83) on GigabitEthernet0/0.99. Both entries were two minutes old. The table confirms address resolution, but the cause of the earlier ping timeouts remains unconfirmed.
 
+**Endpoint troubleshooting** — The window title identified HOU-HR-PC1 as the source. It received 0/4 replies twice from 10.10.0.129 and 0/4 each from 10.10.1.1 and 10.10.1.2. Its IPv4 settings were outside the capture. Check the source configuration before diagnosing routing. The planned HOU-IT-PC1 to HOU-HR-PC2 test remains pending.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
