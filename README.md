@@ -344,6 +344,8 @@ No default route was installed. DAL-R1 returned `[OK]` after saving. Initial VLA
 
 **DAL-R1** — Serial0/0/0 (10.255.0.2) showed up/up. All five probes to HOU-R1 (10.255.0.1) succeeded with 7/12/17 ms minimum/average/maximum round-trip time. Serial0/0/1 (10.255.0.9) showed down/down before Austin activation. The CDP table had no entries at capture time. Repeat discovery to verify physical peers. The ping tested the directly connected WAN link only.
 
+**AUS-R1** — Serial0/0/0 (10.255.0.6) and Serial0/0/1 (10.255.0.10) both showed up/up. Austin reached Houston (10.255.0.5) and Dallas (10.255.0.9) with 5/5 replies each. CDP showed no entries at capture time. All three WAN pairs have now passed direct peer pings in one direction. OSPF adjacencies and remote LAN reachability remain untested.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
