@@ -379,7 +379,7 @@ Houston learned all nine branch VLAN prefixes with administrative distance 110 a
 
 ### Phase 8 — Server connectivity
 
-HOU-SRV01 received 4/4 replies from each gateway (Houston 10.10.1.65, Dallas 10.20.0.129 and Austin 10.30.0.129). Both ping attempts to the planned HOU-SRV02 address 10.10.1.67 returned 0/4. Verify HOU-SRV02 addressing and VLAN 50 connectivity before testing DNS resolution.
+HOU-SRV01 received 4/4 replies from each gateway (Houston 10.10.1.65, Dallas 10.20.0.129 and Austin 10.30.0.129). The first two pings to 10.10.1.67 returned 0/4 each because HOU-SRV02 had not been configured. After configuration, HOU-SRV01 received 4/4 replies from HOU-SRV02 (2 ms average). This confirms IP connectivity within VLAN 50. DNS resolution remains untested.
 
 ## Validation plan
 
