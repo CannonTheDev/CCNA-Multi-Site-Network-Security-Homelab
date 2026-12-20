@@ -313,7 +313,18 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 
 ## Dallas router-on-a-stick
 
-**Physical link verified** — DAL-R1 showed Gi0/0 up/up with no IP address. CDP identified DAL-SW1 (2960) on Gi0/1. The switch trunk and four router subinterfaces remain to be verified.
+**Physical link verified** — DAL-R1 showed Gi0/0 up/up with no IP address. CDP identified DAL-SW1 (2960) on Gi0/1. 
+
+**Dallas router verification** — All four Gi0/0 subinterfaces showed up/up. The routing table contained the four planned connected networks and four corresponding local /32 routes.
+
+| VLAN | Connected network | Local gateway |
+|---|---|---|
+| 10 | 10.20.0.128/27 | 10.20.0.129 |
+| 20 | 10.20.0.160/27 | 10.20.0.161 |
+| 60 | 10.20.0.0/25 | 10.20.0.1 |
+| 99 | 10.20.0.192/28 | 10.20.0.193 |
+
+No default route was installed. Router-facing trunk forwarding, management pings and inter-VLAN endpoint tests remain pending.
 
 ## Validation plan
 
