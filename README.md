@@ -332,7 +332,9 @@ No default route was installed. DAL-R1 returned `[OK]` after saving. Initial VLA
 
 **Physical uplink verified** — AUS-R1 showed Gi0/0 up/up with no IP address. CDP confirmed AUS-SW1 (2960) on Gi0/1. The startup configuration save returned `[OK]`. All five planned gateways on Gi0/0.10, .20, .30, .60 and .99 showed up/up. The routing table listed five connected networks and five local /32 routes.
 
-**Austin management check** — AUS-R1 received 3/5 replies from each switch (10.30.1.2 and 10.30.1.3). Each test began with two timeouts. Both addresses appeared in the ARP table on Gi0/0.99. The timeout cause remains unconfirmed. AUS-R1 received 5/5 replies from each switch on retest (10/10 total). AUS-SW1 confirmed 802.1Q trunking on Gi0/1 and Po1 with native VLAN 1. Both trunks showed VLANs 10, 20, 30, 60 and 99 allowed, active, forwarding and unpruned. The planned bidirectional test pairs AUS-IT-PC1 (10.30.0.130/26) and AUS-HR-PC2 (10.30.0.194/27). Endpoint results remain pending.
+**Austin management check** — AUS-R1 received 3/5 replies from each switch (10.30.1.2 and 10.30.1.3). Each test began with two timeouts. Both addresses appeared in the ARP table on Gi0/0.99. The timeout cause remains unconfirmed. AUS-R1 received 5/5 replies from each switch on retest (10/10 total). AUS-SW1 confirmed 802.1Q trunking on Gi0/1 and Po1 with native VLAN 1. Both trunks showed VLANs 10, 20, 30, 60 and 99 allowed, active, forwarding and unpruned. 
+
+**Austin IT-to-HR baseline** — AUS-IT-PC1 received 4/4 replies from each gateway (10.30.0.129 and 10.30.0.193). The first probe to AUS-HR-PC2 (10.30.0.194) timed out and the next three succeeded. Traceroute showed the IT gateway at hop 1 and the HR endpoint at hop 2. The timeout cause is unconfirmed. The repeat ping and HR-initiated test remain pending.
 
 ## Validation plan
 
