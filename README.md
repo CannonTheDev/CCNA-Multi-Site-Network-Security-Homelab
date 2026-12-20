@@ -361,7 +361,7 @@ Houston learned all nine branch VLAN prefixes with administrative distance 110 a
 
 **AUS-R1** — Houston (1.1.1.1) was FULL via 10.255.0.5 on Serial0/0/0 and Dallas (2.2.2.2) was FULL via 10.255.0.9 on Serial0/0/1. Austin learned all seven Houston and four Dallas VLAN routes at cost 65. The Houston–Dallas WAN subnet (10.255.0.0/30) had two equal-cost paths via those same next hops at cost 128.
 
-**Routing checkpoint** — All three routers showed two FULL neighbors and all expected remote VLAN routes. Branch passive-interface verification and WAN failover remain pending.
+**Routing checkpoint** — All three routers showed two FULL neighbors and all expected remote VLAN routes. Branch passive-interface verification remains pending.
 
 **Initial intercity endpoint test** — Both Dallas (10.20.0.130) and Austin (10.30.0.130) returned 0/4 replies. The capture did not show the source PC name, IP settings or traceroutes. The follow-up `ipconfig` showed FastEthernet0 at 10.10.0.130 with mask 255.255.255.192 and gateway 10.10.0.129, matching the Houston IT plan. Follow-up pings returned 0/4 each from the Houston IT gateway (10.10.0.129), Dallas WAN (10.255.0.2), Dallas IT gateway (10.20.0.129) and Dallas IT PC (10.20.0.130). The local gateway test does not require OSPF. Confirm the source device, ARP resolution and VLAN 10 path before troubleshooting WAN routing. HOU-SW1 Fa0/1 (HOU-IT-PC1) was up/up at 100 Mbps full duplex with zero input and CRC errors. VLAN 10 had dynamic MAC entries on Fa0/1 and Gi0/1. The Fa0/1 counters showed 956 broadcasts out of 956 input packets. The PC ARP cache mapped 10.10.0.129 to 0001.4364.a301, matching the VLAN 10 entry on Gi0/1. HOU-R1 then pinged 10.10.0.130 twice with 0/5 replies each time. HOU-R1 Gi0/0 and Gi0/0.10 were up/up. The IT subinterface showed `encapsulation dot1Q 10` and 10.10.0.129/26. `show access-lists` returned no entries. HOU-SW1 was the VLAN 10 root bridge with Fa0/1, Gi0/1 and Po1 all designated and forwarding. HOU-R1 showed 10.10.0.130 at 0060.701A.2C72 on Gi0/0.20 (age 21 minutes), inconsistent with the IT subnet on Gi0/0.10 and the MAC ending in 6D27 on Fa0/1. Follow-up pings from HOU-R1 to 10.10.0.130 recovered to 4/5 and then 5/5. The refreshed ARP table placed 10.10.0.130 on Gi0/0.10 with the MAC ending in 6D27 seen on Fa0/1. HR host 10.10.1.2 remained on Gi0/0.20. The original mismatch is resolved, but its cause remains unconfirmed. 
 
@@ -372,6 +372,8 @@ Houston learned all nine branch VLAN prefixes with administrative distance 110 a
 | Houston gateway | 4/4 | 1 ms | 10.10.0.129 (ping only) |
 | Dallas IT | 4/4 | 3 ms | 10.10.0.129 → 10.255.0.2 → 10.20.0.130 |
 | Austin IT | 4/4 | 12 ms | 10.10.0.129 → 10.255.0.6 → 10.30.0.130 |
+
+**WAN failover on HOU-R1** — With Serial0/0/0 administratively down, Serial0/0/1 remained up/up. Austin (3.3.3.3) was the only FULL neighbor. All four Dallas LAN routes shifted from 10.255.0.2 to 10.255.0.6 through Austin. Their OSPF cost increased from 65 to 129. Endpoint testing during the outage and verification after restoration remain pending.
 
 ## Validation plan
 
