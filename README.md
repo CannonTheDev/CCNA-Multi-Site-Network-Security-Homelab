@@ -342,6 +342,8 @@ No default route was installed. DAL-R1 returned `[OK]` after saving. Initial VLA
 
 **HOU-R1** — `show ip interface brief` confirmed Serial0/0/0 at 10.255.0.1 and Serial0/0/1 at 10.255.0.5. Both showed down/down with no administrative shutdown. Recheck after enabling the branch interfaces and verify the serial peer mappings before OSPF.
 
+**DAL-R1** — Serial0/0/0 (10.255.0.2) showed up/up. All five probes to HOU-R1 (10.255.0.1) succeeded with 7/12/17 ms minimum/average/maximum round-trip time. Serial0/0/1 (10.255.0.9) showed down/down before Austin activation. The CDP table had no entries at capture time. Repeat discovery to verify physical peers. The ping tested the directly connected WAN link only.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
