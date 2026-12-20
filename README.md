@@ -375,7 +375,7 @@ Houston learned all nine branch VLAN prefixes with administrative distance 110 a
 
 **WAN failover on HOU-R1** — With Serial0/0/0 administratively down, Serial0/0/1 remained up/up. Austin (3.3.3.3) was the only FULL neighbor. All four Dallas LAN routes shifted from 10.255.0.2 to 10.255.0.6 through Austin. Their OSPF cost increased from 65 to 129. During the outage, HOU-IT-PC1 received 4/4 replies from Dallas (2 ms minimum, 22 ms average, 56 ms maximum). The trace grew from three to four hops: 10.10.0.129 → 10.255.0.6 (Austin) → 10.255.0.9 (Dallas) → 10.20.0.130. This verifies connectivity after convergence. 
 
-**WAN recovery on HOU-R1** — Both serial interfaces returned to up/up and both neighbors (Dallas 2.2.2.2 and Austin 3.3.3.3) showed FULL. All four Dallas LAN routes returned to 10.255.0.2 on Serial0/0/0 at cost 65. The post-recovery PC ping and traceroute remain pending.
+**WAN recovery on HOU-R1** — Both serial interfaces returned to up/up and both neighbors (Dallas 2.2.2.2 and Austin 3.3.3.3) showed FULL. All four Dallas LAN routes returned to 10.255.0.2 on Serial0/0/0 at cost 65. After recovery, HOU-IT-PC1 received 4/4 replies from Dallas (7 ms minimum, 13 ms average, 23 ms maximum). The original three-hop path returned: 10.10.0.129 → 10.255.0.2 → 10.20.0.130.
 
 ## Validation plan
 
