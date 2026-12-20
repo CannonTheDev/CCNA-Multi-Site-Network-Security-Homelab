@@ -311,6 +311,10 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 
 **Houston inter-VLAN retest** — HOU-IT-PC1 FastEthernet0 showed 10.10.0.130/26 with gateway 10.10.0.129. Both the IT gateway (10.10.0.129) and HR gateway (10.10.1.1) replied 4/4. The HR endpoint (10.10.1.2) replied 3/4 after the first probe timed out. This confirms IT-to-HR ICMP reachability before ACLs. The timeout cause is unconfirmed. The IT-to-HR retry returned 4/4 replies with TTL 127. Traceroute reached 10.10.0.129 (HOU-R1, IT gateway) at hop 1 and 10.10.1.2 (HR endpoint) at hop 2. HOU-HR-PC2 showed 10.10.1.2/27 with gateway 10.10.1.1 and received 4/4 replies from HOU-R1's IT gateway (10.10.0.129). The reverse endpoint ping to HOU-IT-PC1 (10.10.0.130) returned 4/4 replies with TTL 127. After removing a trailing period from the destination, traceroute showed 10.10.1.1 at hop 1 and 10.10.0.130 at hop 2. This establishes bidirectional ICMP reachability between the two test PCs before ACLs.
 
+## Dallas router-on-a-stick
+
+**Physical link verified** — DAL-R1 showed Gi0/0 up/up with no IP address. CDP identified DAL-SW1 (2960) on Gi0/1. The switch trunk and four router subinterfaces remain to be verified.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
