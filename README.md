@@ -307,7 +307,9 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 
 **Houston ARP verification** — `show ip arp` on HOU-R1 showed distinct MAC addresses for HOU-SW1 (10.10.1.82) and HOU-SW2 (10.10.1.83) on GigabitEthernet0/0.99. Both entries were two minutes old. The table confirms address resolution, but the cause of the earlier ping timeouts remains unconfirmed.
 
-**Endpoint troubleshooting** — The window title identified HOU-HR-PC1 as the source. It received 0/4 replies twice from 10.10.0.129 and 0/4 each from 10.10.1.1 and 10.10.1.2. Its IPv4 settings were outside the capture. Check the source configuration before diagnosing routing. On December 20, HOU-IT-PC1 received 0/4 replies from each target: its planned gateway (10.10.0.129), the HR gateway (10.10.1.1) and the planned HR endpoint (10.10.1.2). Verify the IT endpoint IPv4 settings and local VLAN 10 path first. The cause remains unconfirmed.
+**Endpoint troubleshooting** — The window title identified HOU-HR-PC1 as the source. It received 0/4 replies twice from 10.10.0.129 and 0/4 each from 10.10.1.1 and 10.10.1.2. Its IPv4 settings were outside the capture. Check the source configuration before diagnosing routing. On December 20, HOU-IT-PC1 received 0/4 replies from each target: its planned gateway (10.10.0.129), the HR gateway (10.10.1.1) and the planned HR endpoint (10.10.1.2). The original cause remains unconfirmed.
+
+**Houston inter-VLAN retest** — HOU-IT-PC1 FastEthernet0 showed 10.10.0.130/26 with gateway 10.10.0.129. Both the IT gateway (10.10.0.129) and HR gateway (10.10.1.1) replied 4/4. The HR endpoint (10.10.1.2) replied 3/4 after the first probe timed out. This confirms IT-to-HR ICMP reachability before ACLs. The timeout cause is unconfirmed. Repeat the endpoint test and check HR-initiated traffic separately.
 
 ## Validation plan
 
