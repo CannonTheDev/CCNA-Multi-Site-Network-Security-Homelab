@@ -324,7 +324,7 @@ Verify the configured address first. The VLAN 99 interface may remain down until
 | 60 | 10.20.0.0/25 | 10.20.0.1 |
 | 99 | 10.20.0.192/28 | 10.20.0.193 |
 
-No default route was installed. DAL-R1 returned `[OK]` after saving. Initial VLAN 99 pings to DAL-SW1 (10.20.0.194) and DAL-SW2 (10.20.0.195) each returned `..!!!` (3/5). Both switches responded after two timeouts. The cause is unconfirmed. Repeat pings, ARP inspection, router-facing trunk verification and inter-VLAN endpoint tests remain pending.
+No default route was installed. DAL-R1 returned `[OK]` after saving. Initial VLAN 99 pings to DAL-SW1 (10.20.0.194) and DAL-SW2 (10.20.0.195) each returned `..!!!` (3/5). Both switches responded after two timeouts. The cause is unconfirmed. On retest, DAL-R1 received 5/5 replies from each switch (10/10 total). The ARP table showed distinct MAC addresses for 10.20.0.194 and 10.20.0.195 on GigabitEthernet0/0.99. Router-facing trunk verification and inter-VLAN endpoint tests remain pending.
 
 ## Validation plan
 
