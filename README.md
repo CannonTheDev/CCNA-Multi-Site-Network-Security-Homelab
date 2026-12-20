@@ -361,7 +361,9 @@ Houston learned all nine branch VLAN prefixes with administrative distance 110 a
 
 **AUS-R1** — Houston (1.1.1.1) was FULL via 10.255.0.5 on Serial0/0/0 and Dallas (2.2.2.2) was FULL via 10.255.0.9 on Serial0/0/1. Austin learned all seven Houston and four Dallas VLAN routes at cost 65. The Houston–Dallas WAN subnet (10.255.0.0/30) had two equal-cost paths via those same next hops at cost 128.
 
-**Routing checkpoint** — All three routers showed two FULL neighbors and all expected remote VLAN routes. Branch passive-interface verification, intercity endpoint tests and WAN failover remain pending.
+**Routing checkpoint** — All three routers showed two FULL neighbors and all expected remote VLAN routes. Branch passive-interface verification and WAN failover remain pending.
+
+**Initial intercity endpoint test** — Both Dallas (10.20.0.130) and Austin (10.30.0.130) returned 0/4 replies. The capture did not show the source PC name, IP settings or traceroutes. Check the source, local gateway and paths to both destinations before drawing conclusions about OSPF.
 
 ## Validation plan
 
