@@ -328,6 +328,10 @@ No default route was installed. DAL-R1 returned `[OK]` after saving. Initial VLA
 
 **Dallas HR-to-IT baseline** — DAL-HR-PC2 received 4/4 replies from DAL-IT-PC1 (10.20.0.130). Traceroute reached the HR gateway (10.20.0.161) at hop 1 and the IT endpoint at hop 2. Both directions have demonstrated ICMP reachability before ACLs.
 
+## Austin router-on-a-stick
+
+**Physical uplink verified** — AUS-R1 showed Gi0/0 up/up with no IP address. CDP confirmed AUS-SW1 (2960) on Gi0/1. Router-facing trunk forwarding, five tagged subinterfaces and inter-VLAN connectivity remain to be verified.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
