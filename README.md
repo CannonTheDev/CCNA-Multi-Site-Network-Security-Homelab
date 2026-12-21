@@ -417,7 +417,7 @@ HOU-NOC-PC1 renewed 10.10.0.200/26 via gateway 10.10.0.193. Houston HR (10.10.1.
 
 ### Phase 10C — HR and Finance separation
 
-Before departmental filtering, Houston HR (10.10.1.6/27) received 4/4 replies from Houston Finance (10.10.1.37) and 4/4 from Austin Finance (10.30.0.230). HOU-FIN-PC1 renewed 10.10.1.37/27 and received 4/4 replies each from Houston HR (10.10.1.6), Dallas HR (10.20.0.165) and Austin HR (10.30.0.200). Together the five baseline tests returned 20/20 replies. HOU-R1 showed both departmental ACLs with the planned subnet denies and final permit. Gi0/0.20 was up/up with HOU-HR-IN inbound and helper 10.10.1.66. The capture did not show the Gi0/0.30 binding or any departmental rule matches. Finance interface verification and client retests remain pending.
+Before departmental filtering, Houston HR (10.10.1.6/27) received 4/4 replies from Houston Finance (10.10.1.37) and 4/4 from Austin Finance (10.30.0.230). HOU-FIN-PC1 renewed 10.10.1.37/27 and received 4/4 replies each from Houston HR (10.10.1.6), Dallas HR (10.20.0.165) and Austin HR (10.30.0.200). Together the five baseline tests returned 20/20 replies. HOU-R1 showed both departmental ACLs with the planned subnet denies and final permit. Gi0/0.20 was up/up with HOU-HR-IN inbound and helper 10.10.1.66. Gi0/0.30 was also up/up with HOU-FIN-IN inbound and helper 10.10.1.66. Client retests and departmental ACL counter verification remain pending.
 
 | Hostname | IPv4 address |
 |---|---|
