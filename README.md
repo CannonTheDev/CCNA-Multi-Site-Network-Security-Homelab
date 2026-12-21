@@ -409,6 +409,10 @@ HOU-R1 confirmed `HOU-GUEST-IN` inbound on Gi0/0.60 (up/up, 10.10.0.1/25) with h
 
 **Austin Guest post-ACL tests** — AUS-GUEST-PC1 renewed 10.30.0.10/25 with gateway 10.30.0.1 and DNS 10.10.1.67. The gateway returned destination-host-unreachable messages for all 20 probes to Austin IT, HR and Finance, Houston IT and Dallas IT. The simulated external host 198.51.100.1 returned 4/4 replies (3 ms average). DNS server 10.10.1.67 resolved hou-srv01.cannon.test to 10.10.1.66. AUS-R1 confirmed `AUS-GUEST-IN` inbound on Gi0/0.60 (up/up, 10.30.0.1/25) with helper 10.10.1.66. Counters recorded 2 DHCP permits, 1 UDP DNS permit, 20 internal denials and 4 final permits. All three sites passed the tested Guest isolation scenarios.
 
+### Phase 10B — HR and Finance baseline
+
+HOU-NOC-PC1 renewed 10.10.0.200/26 via gateway 10.10.0.193. Houston HR (10.10.1.6), Houston Finance (10.10.1.37), Dallas HR (10.20.0.165) and Austin HR (10.30.0.200) each returned 3/4 replies after an initial timeout. Austin Finance and Houston IT baseline results remain pending.
+
 | Hostname | IPv4 address |
 |---|---|
 | hou-srv01.cannon.test | 10.10.1.66 |
