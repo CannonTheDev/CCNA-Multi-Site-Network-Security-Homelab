@@ -395,7 +395,7 @@ HOU-SRV01 received 4/4 replies from each gateway (Houston 10.10.1.65, Dallas 10.
 
 HOU-R1 Gi0/1 (203.0.113.1) showed up/up. CDP confirmed ISP-R1 Gi0/0 as the peer. The first ping to 203.0.113.2 timed out on the first probe and received four consecutive replies (4/5). The cause of the timeout is unconfirmed.
 
-**Houston default route** — HOU-R1 installed `S* 0.0.0.0/0 [1/0] via 203.0.113.2`. Both the ISP peer (203.0.113.2) and simulated destination (198.51.100.1) returned 5/5 replies. Traceroute to 198.51.100.1 showed one hop at 203.0.113.2. Branch default route learning and client NAT/PAT tests remain pending.
+**Houston default route** — HOU-R1 installed `S* 0.0.0.0/0 [1/0] via 203.0.113.2`. Both the ISP peer (203.0.113.2) and simulated destination (198.51.100.1) returned 5/5 replies. Traceroute to 198.51.100.1 showed one hop at 203.0.113.2. DAL-R1 learned `O*E2 0.0.0.0/0 [110/1] via 10.255.0.1` on Serial0/0/0 and listed Houston as its gateway of last resort. Austin default route verification and client NAT/PAT tests remain pending.
 
 | Hostname | IPv4 address |
 |---|---|
