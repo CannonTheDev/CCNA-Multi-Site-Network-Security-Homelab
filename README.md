@@ -405,6 +405,8 @@ HOU-R1 confirmed `HOU-GUEST-IN` inbound on Gi0/0.60 (up/up, 10.10.0.1/25) with h
 
 **Houston Guest post-ACL tests** — DHCP renewal returned 10.10.0.10/25, gateway 10.10.0.1 and DNS 10.10.1.67. The gateway returned four destination-host-unreachable messages for each of the five previously reachable internal targets (Houston IT, HR and management, Dallas IT and Austin IT). This confirms loss of ICMP reachability to those targets. HOU-GUEST-PC1 received 4/4 replies from 198.51.100.1. DNS server 10.10.1.67 resolved hou-srv01.cannon.test to 10.10.1.66. HOU-GUEST-IN recorded 2 DHCP permits, 1 UDP DNS permit, 20 denials to 10.0.0.0/8 and 8 final permits. The 20 denials match five internal targets × four probes. NAT statistics listed Gi0/0.60 as inside, and live ICMP entries translated 10.10.0.10 to 203.0.113.1 for 198.51.100.1. This verifies Houston Guest PAT. TCP DNS and the other deny rules had no recorded matches.
 
+**Dallas Guest post-ACL tests** — DAL-GUEST-PC1 renewed 10.20.0.10/25 with gateway 10.20.0.1 and DNS 10.10.1.67. The gateway rejected all 16 ICMP probes to Dallas IT and HR, Houston IT and Austin IT. Four replies from 198.51.100.1 were visible. DNS lookup and DAL-GUEST-IN counters remain pending.
+
 | Hostname | IPv4 address |
 |---|---|
 | hou-srv01.cannon.test | 10.10.1.66 |
