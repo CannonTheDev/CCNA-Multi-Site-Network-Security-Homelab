@@ -381,7 +381,7 @@ Houston learned all nine branch VLAN prefixes with administrative distance 110 a
 
 HOU-SRV01 received 4/4 replies from each gateway (Houston 10.10.1.65, Dallas 10.20.0.129 and Austin 10.30.0.129). The first two pings to 10.10.1.67 returned 0/4 each because HOU-SRV02 had not been configured. After configuration, HOU-SRV01 received 4/4 replies from HOU-SRV02 (2 ms average). This confirms IP connectivity within VLAN 50. DNS resolution remains untested.
 
-**Houston IT DHCP pool** — HOU-SRV01 lists HOU-IT with 51 addresses (10.10.0.140–10.10.0.190), mask 255.255.255.192, gateway 10.10.0.129 and DNS server 10.10.1.67. The service was Off at capture time. Activation, VLAN 10 relay and client lease verification are pending.
+**Houston IT DHCP pool** — HOU-SRV01 lists HOU-IT with 51 addresses (10.10.0.140–10.10.0.190), mask 255.255.255.192, gateway 10.10.0.129 and DNS server 10.10.1.67. The service initially showed Off. HOU-IT-PC2 subsequently reported 10.10.0.140/26 on FastEthernet0 with gateway 10.10.0.129, DHCP server 10.10.1.66 and DNS server 10.10.1.67. This verifies DHCP delivery from VLAN 50 to VLAN 10. DNS lookups remain untested.
 
 ## Validation plan
 
