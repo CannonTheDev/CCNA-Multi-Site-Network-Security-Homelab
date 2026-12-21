@@ -391,6 +391,10 @@ HOU-SRV01 received 4/4 replies from each gateway (Houston 10.10.1.65, Dallas 10.
 
 **Centralized DNS** — HOU-SRV02 (10.10.1.67) shows DNS enabled with five A records. HOU-IT-PC2 queried 10.10.1.67 and resolved hou-srv01.cannon.test to 10.10.1.66 and hou-srv02.cannon.test to 10.10.1.67. Hostname pings to dal-r1.cannon.test, aus-r1.cannon.test and hou-srv01.cannon.test each returned 4/4 replies. The Dallas test sequence resolved hou-srv02.cannon.test to 10.10.1.67. Hostname pings to hou-srv01.cannon.test (10.10.1.66) and aus-r1.cannon.test (10.30.1.1) each returned 4/4 replies. The source PC name was cropped out. Dallas source confirmation remains pending. AUS-IT-PC2 queried 10.10.1.67 and resolved hou-srv01.cannon.test to 10.10.1.66. Hostname pings to hou-r1.cannon.test (10.10.1.81) and dal-r1.cannon.test (10.20.0.193) each returned 4/4 replies.
 
+### Phase 9 — ISP connectivity and NAT/PAT
+
+HOU-R1 Gi0/1 (203.0.113.1) showed up/up. CDP confirmed ISP-R1 Gi0/0 as the peer. The first ping to 203.0.113.2 timed out on the first probe and received four consecutive replies (4/5). The cause of the timeout is unconfirmed.
+
 | Hostname | IPv4 address |
 |---|---|
 | hou-srv01.cannon.test | 10.10.1.66 |
