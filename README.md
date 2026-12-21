@@ -383,7 +383,7 @@ HOU-SRV01 received 4/4 replies from each gateway (Houston 10.10.1.65, Dallas 10.
 
 **Houston IT DHCP pool** — HOU-SRV01 lists HOU-IT with 51 addresses (10.10.0.140–10.10.0.190), mask 255.255.255.192, gateway 10.10.0.129 and DNS server 10.10.1.67. The service initially showed Off. HOU-IT-PC2 subsequently reported 10.10.0.140/26 on FastEthernet0 with gateway 10.10.0.129, DHCP server 10.10.1.66 and DNS server 10.10.1.67. This verifies DHCP delivery from VLAN 50 to VLAN 10. DNS lookups remain untested.
 
-**Houston pool review** — DHCP was On. HR and Finance matched the plan. The corrected Guest range is 10.10.0.10–10.10.0.126 (117 addresses) and the corrected NOC range is 10.10.0.200–10.10.0.254 (55 addresses). All five custom pools match the plan. HOU-R1 showed `ip helper-address 10.10.1.66` only on Gi0/0.10. HR (.20), Finance (.30), NOC (.40) and Guest (.60) still need relay configuration and client lease tests.
+**Houston pool review** — DHCP was On. HR and Finance matched the plan. The corrected Guest range is 10.10.0.10–10.10.0.126 (117 addresses) and the corrected NOC range is 10.10.0.200–10.10.0.254 (55 addresses). All five custom pools match the plan. HOU-R1 initially showed `ip helper-address 10.10.1.66` only on Gi0/0.10. The updated running configuration confirms the helper on all five client subinterfaces (.10, .20, .30, .40 and .60). Server and management VLANs remain static. Client lease checks are pending for HR, Finance, NOC and Guest.
 
 ## Validation plan
 
