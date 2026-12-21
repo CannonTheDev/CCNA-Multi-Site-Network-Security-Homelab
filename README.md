@@ -401,6 +401,8 @@ HOU-R1 Gi0/1 (203.0.113.1) showed up/up. CDP confirmed ISP-R1 Gi0/0 as the peer.
 
 Before filtering, HOU-GUEST-PC1 renewed 10.10.0.10/25 with gateway 10.10.0.1 and DNS 10.10.1.67. ICMP replies confirmed reachability to Houston IT (10.10.0.130, 3/4), Houston HR (10.10.1.2, 3/4), HOU-SW1 management (10.10.1.82, 2/4) and Dallas IT (10.20.0.130, 4/4). Austin IT (10.30.0.130) and the external test host (198.51.100.1) each returned 4/4 replies. After an initial timeout, DNS resolved hou-srv01.cannon.test to 10.10.1.66.
 
+HOU-R1 confirmed `HOU-GUEST-IN` inbound on Gi0/0.60 (up/up, 10.10.0.1/25) with helper 10.10.1.66. The eight entries allow DHCP and DNS to the designated resolver, deny private destinations and the ISP handoff, then permit remaining Guest traffic. No Guest ACL hits were shown yet. Interface output reported NAT disabled despite earlier NAT statistics listing this subinterface as inside. Verify with live Guest traffic and NAT statistics.
+
 | Hostname | IPv4 address |
 |---|---|
 | hou-srv01.cannon.test | 10.10.1.66 |
