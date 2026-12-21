@@ -407,6 +407,8 @@ HOU-R1 confirmed `HOU-GUEST-IN` inbound on Gi0/0.60 (up/up, 10.10.0.1/25) with h
 
 **Dallas Guest post-ACL tests** — DAL-GUEST-PC1 renewed 10.20.0.10/25 with gateway 10.20.0.1 and DNS 10.10.1.67. The gateway rejected all 16 ICMP probes to Dallas IT and HR, Houston IT and Austin IT. The external test host 198.51.100.1 returned 4/4 replies (10 ms average). DNS server 10.10.1.67 resolved hou-srv01.cannon.test to 10.10.1.66. DAL-R1 confirmed `DAL-GUEST-IN` inbound on Gi0/0.60 (up/up, 10.20.0.1/25) with helper 10.10.1.66. Counters showed 2 DHCP permits, 1 UDP DNS permit, 16 denials to 10.0.0.0/8 and 4 final permits, consistent with the client tests.
 
+**Austin Guest post-ACL tests** — AUS-GUEST-PC1 renewed 10.30.0.10/25 with gateway 10.30.0.1 and DNS 10.10.1.67. The gateway returned destination-host-unreachable messages for all 20 probes to Austin IT, HR and Finance, Houston IT and Dallas IT. External reachability, DNS lookup, ACL counters and inbound binding remain pending.
+
 | Hostname | IPv4 address |
 |---|---|
 | hou-srv01.cannon.test | 10.10.1.66 |
