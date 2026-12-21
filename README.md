@@ -385,6 +385,8 @@ HOU-SRV01 received 4/4 replies from each gateway (Houston 10.10.1.65, Dallas 10.
 
 **Houston pool review** — DHCP was On. HR and Finance matched the plan. The corrected Guest range is 10.10.0.10–10.10.0.126 (117 addresses) and the corrected NOC range is 10.10.0.200–10.10.0.254 (55 addresses). All five custom pools match the plan. HOU-R1 initially showed `ip helper-address 10.10.1.66` only on Gi0/0.10. The updated running configuration confirms the helper on all five client subinterfaces (.10, .20, .30, .40 and .60). Server and management VLANs remain static. HOU-HR-PC1 showed DHCP selected with 10.10.1.6/27, gateway 10.10.1.1 and DNS 10.10.1.67. HOU-FIN-PC1 showed DHCP selected with 10.10.1.37/27, gateway 10.10.1.33 and DNS 10.10.1.67. HOU-NOC-PC1 showed DHCP selected with 10.10.0.200/26, gateway 10.10.0.193 and DNS 10.10.1.67. HOU-GUEST-PC1 showed DHCP selected with 10.10.0.10/25, gateway 10.10.0.1 and DNS 10.10.1.67. One client in each of the five Houston client VLANs now shows the expected DHCP settings.
 
+**Dallas DHCP pool review** — DAL-IT and DAL-GUEST match the addressing plan. DAL-HR shows 255.255.255.128 (/25) and needs 255.255.255.224 (/27) for VLAN 20 (10.20.0.160/27). Keep gateway 10.20.0.161 and the 26-address range 10.20.0.165–10.20.0.190. Relay and lease verification are pending.
+
 ## Validation plan
 
 | Test | Expected result | Evidence to capture |
