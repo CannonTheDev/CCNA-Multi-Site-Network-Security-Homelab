@@ -411,7 +411,7 @@ HOU-R1 confirmed `HOU-GUEST-IN` inbound on Gi0/0.60 (up/up, 10.10.0.1/25) with h
 
 ### Phase 10B — HR and Finance baseline
 
-HOU-NOC-PC1 renewed 10.10.0.200/26 via gateway 10.10.0.193. Houston HR (10.10.1.6), Houston Finance (10.10.1.37), Dallas HR (10.20.0.165) and Austin HR (10.30.0.200) each returned 3/4 replies after an initial timeout. Austin Finance (10.30.0.230) also returned 3/4 replies after an initial timeout. All five destinations were reachable by ICMP from NOC. HOU-IT-PC2 renewed 10.10.0.140/26 and received 4/4 replies each from Houston HR, Houston Finance, Dallas HR and Austin HR. The capture ends at the Austin Finance ping command, so that result remains pending.
+HOU-NOC-PC1 renewed 10.10.0.200/26 via gateway 10.10.0.193. Houston HR (10.10.1.6), Houston Finance (10.10.1.37), Dallas HR (10.20.0.165) and Austin HR (10.30.0.200) each returned 3/4 replies after an initial timeout. Austin Finance (10.30.0.230) also returned 3/4 replies after an initial timeout. All five destinations were reachable by ICMP from NOC. HOU-IT-PC2 renewed 10.10.0.140/26 and received 4/4 replies each from Houston HR, Houston Finance, Dallas HR and Austin HR. Austin Finance also returned 4/4 replies, bringing the authorized IT baseline to 20/20 across all five endpoints.
 
 | Hostname | IPv4 address |
 |---|---|
