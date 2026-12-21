@@ -395,7 +395,7 @@ HOU-SRV01 received 4/4 replies from each gateway (Houston 10.10.1.65, Dallas 10.
 
 HOU-R1 Gi0/1 (203.0.113.1) showed up/up. CDP confirmed ISP-R1 Gi0/0 as the peer. The first ping to 203.0.113.2 timed out on the first probe and received four consecutive replies (4/5). The cause of the timeout is unconfirmed.
 
-**Houston default route** — HOU-R1 installed `S* 0.0.0.0/0 [1/0] via 203.0.113.2`. Both the ISP peer (203.0.113.2) and simulated destination (198.51.100.1) returned 5/5 replies. Traceroute to 198.51.100.1 showed one hop at 203.0.113.2. DAL-R1 learned `O*E2 0.0.0.0/0 [110/1] via 10.255.0.1` on Serial0/0/0 and listed Houston as its gateway of last resort. AUS-R1 learned `O*E2 0.0.0.0/0 [110/1] via 10.255.0.5` on Serial0/0/0. Both branches now use Houston as their gateway of last resort. NAT/PAT and client testing remain pending.
+**Houston default route** — HOU-R1 installed `S* 0.0.0.0/0 [1/0] via 203.0.113.2`. Both the ISP peer (203.0.113.2) and simulated destination (198.51.100.1) returned 5/5 replies. Traceroute to 198.51.100.1 showed one hop at 203.0.113.2. DAL-R1 learned `O*E2 0.0.0.0/0 [110/1] via 10.255.0.1` on Serial0/0/0 and listed Houston as its gateway of last resort. AUS-R1 learned `O*E2 0.0.0.0/0 [110/1] via 10.255.0.5` on Serial0/0/0. Both branches now use Houston as their gateway of last resort. HOU-R1 reported a successful configuration save. NAT statistics show Gi0/1 outside and both serial links plus seven LAN subinterfaces inside. ACL 1 permits the three site /16 networks. The initial capture showed zero translations, hits and misses, with no dynamic mapping displayed. The overload rule and live client translations still need verification.
 
 | Hostname | IPv4 address |
 |---|---|
