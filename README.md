@@ -47,7 +47,7 @@ Each switch pair will use EtherChannel. The WAN triangle provides an alternate p
 - [x] Verify VLANs, inter-switch trunks and LACP EtherChannel at all three sites
 - [ ] Verify spanning-tree roles and configure router-facing trunks and inter-VLAN routing
 - [ ] Verify DHCP leases and DNS resolution at each site
-- [ ] Establish OSPF neighbors and configure NAT overload at Houston
+- [x] Establish OSPF neighbors and configure NAT overload at Houston
 - [ ] Test ACLs, guest isolation and switch port security
 - [x] Test EtherChannel member failure and recovery at all three sites
 - [ ] Test WAN failure and recovery after OSPF configuration
@@ -395,7 +395,7 @@ HOU-SRV01 received 4/4 replies from each gateway (Houston 10.10.1.65, Dallas 10.
 
 HOU-R1 Gi0/1 (203.0.113.1) showed up/up. CDP confirmed ISP-R1 Gi0/0 as the peer. The first ping to 203.0.113.2 timed out on the first probe and received four consecutive replies (4/5). The cause of the timeout is unconfirmed.
 
-**Houston default route** — HOU-R1 installed `S* 0.0.0.0/0 [1/0] via 203.0.113.2`. Both the ISP peer (203.0.113.2) and simulated destination (198.51.100.1) returned 5/5 replies. Traceroute to 198.51.100.1 showed one hop at 203.0.113.2. DAL-R1 learned `O*E2 0.0.0.0/0 [110/1] via 10.255.0.1` on Serial0/0/0 and listed Houston as its gateway of last resort. AUS-R1 learned `O*E2 0.0.0.0/0 [110/1] via 10.255.0.5` on Serial0/0/0. Both branches now use Houston as their gateway of last resort. HOU-R1 reported a successful configuration save. NAT statistics show Gi0/1 outside and both serial links plus seven LAN subinterfaces inside. ACL 1 permits the three site /16 networks. The initial capture showed zero translations, hits and misses, with no dynamic mapping displayed. The overload rule and live client translations still need verification.
+**Houston default route** — HOU-R1 installed `S* 0.0.0.0/0 [1/0] via 203.0.113.2`. Both the ISP peer (203.0.113.2) and simulated destination (198.51.100.1) returned 5/5 replies. Traceroute to 198.51.100.1 showed one hop at 203.0.113.2. DAL-R1 learned `O*E2 0.0.0.0/0 [110/1] via 10.255.0.1` on Serial0/0/0 and listed Houston as its gateway of last resort. AUS-R1 learned `O*E2 0.0.0.0/0 [110/1] via 10.255.0.5` on Serial0/0/0. Both branches now use Houston as their gateway of last resort. HOU-R1 reported a successful configuration save. NAT statistics show Gi0/1 outside and both serial links plus seven LAN subinterfaces inside. ACL 1 permits the three site /16 networks. The initial capture showed zero translations, hits and misses, with no dynamic mapping displayed. The running configuration subsequently confirmed `ip nat inside source list 1 interface GigabitEthernet0/1 overload`. Eight active ICMP translations mapped Austin (10.30.0.140) and Dallas (10.20.0.133) to 203.0.113.1 for destination 198.51.100.1. ACL 1 recorded eight matches per site. Four translations had expired. No active Houston mapping or client ping summaries appeared in this capture.
 
 | Hostname | IPv4 address |
 |---|---|
