@@ -415,6 +415,10 @@ HOU-NOC-PC1 renewed 10.10.0.200/26 via gateway 10.10.0.193. Houston HR (10.10.1.
 
 **Houston NOC ACL verification** — HOU-R1 showed `HOU-NOC-IN` inbound on Gi0/0.40 (up/up, 10.10.0.193/26) with DHCP helper 10.10.1.66. Each of the five HR and Finance subnet denies recorded four matches (20 total). The final permit recorded seven matches. After the ACL was applied, HOU-IT-PC2 again received 4/4 replies from each of the same five endpoints (20/20 total), matching the baseline. The NOC client renewed 10.10.0.200/26 with gateway 10.10.0.193, received 4/4 replies from 198.51.100.1 and resolved hou-srv01.cannon.test to 10.10.1.66 through 10.10.1.67. All three essential service checks passed.
 
+### Phase 10C — HR and Finance separation
+
+Before departmental filtering, Houston HR (10.10.1.6/27) received 4/4 replies from Houston Finance (10.10.1.37) and 4/4 from Austin Finance (10.30.0.230). The Finance-to-HR baseline remains pending.
+
 | Hostname | IPv4 address |
 |---|---|
 | hou-srv01.cannon.test | 10.10.1.66 |
