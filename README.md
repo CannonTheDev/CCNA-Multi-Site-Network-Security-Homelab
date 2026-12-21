@@ -403,6 +403,8 @@ Before filtering, HOU-GUEST-PC1 renewed 10.10.0.10/25 with gateway 10.10.0.1 and
 
 HOU-R1 confirmed `HOU-GUEST-IN` inbound on Gi0/0.60 (up/up, 10.10.0.1/25) with helper 10.10.1.66. The eight entries allow DHCP and DNS to the designated resolver, deny private destinations and the ISP handoff, then permit remaining Guest traffic. No Guest ACL hits were shown yet. Interface output reported NAT disabled despite earlier NAT statistics listing this subinterface as inside. Verify with live Guest traffic and NAT statistics.
 
+**Houston Guest post-ACL tests** — DHCP renewal returned 10.10.0.10/25, gateway 10.10.0.1 and DNS 10.10.1.67. The gateway returned four destination-host-unreachable messages for each of the five previously reachable internal targets (Houston IT, HR and management, Dallas IT and Austin IT). This confirms loss of ICMP reachability to those targets. DNS, external access, ACL counters and NAT verification remain pending.
+
 | Hostname | IPv4 address |
 |---|---|
 | hou-srv01.cannon.test | 10.10.1.66 |
