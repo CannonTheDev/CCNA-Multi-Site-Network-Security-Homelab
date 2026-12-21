@@ -413,7 +413,7 @@ HOU-R1 confirmed `HOU-GUEST-IN` inbound on Gi0/0.60 (up/up, 10.10.0.1/25) with h
 
 HOU-NOC-PC1 renewed 10.10.0.200/26 via gateway 10.10.0.193. Houston HR (10.10.1.6), Houston Finance (10.10.1.37), Dallas HR (10.20.0.165) and Austin HR (10.30.0.200) each returned 3/4 replies after an initial timeout. Austin Finance (10.30.0.230) also returned 3/4 replies after an initial timeout. All five destinations were reachable by ICMP from NOC. HOU-IT-PC2 renewed 10.10.0.140/26 and received 4/4 replies each from Houston HR, Houston Finance, Dallas HR and Austin HR. Austin Finance also returned 4/4 replies, bringing the authorized IT baseline to 20/20 across all five endpoints.
 
-**Houston NOC ACL verification** — HOU-R1 showed `HOU-NOC-IN` inbound on Gi0/0.40 (up/up, 10.10.0.193/26) with DHCP helper 10.10.1.66. Each of the five HR and Finance subnet denies recorded four matches (20 total). The final permit recorded seven matches. Client results are needed to confirm DHCP, DNS, external reachability and continued IT access.
+**Houston NOC ACL verification** — HOU-R1 showed `HOU-NOC-IN` inbound on Gi0/0.40 (up/up, 10.10.0.193/26) with DHCP helper 10.10.1.66. Each of the five HR and Finance subnet denies recorded four matches (20 total). The final permit recorded seven matches. After the ACL was applied, HOU-IT-PC2 again received 4/4 replies from each of the same five endpoints (20/20 total), matching the baseline. NOC DHCP, DNS and external reachability checks remain pending.
 
 | Hostname | IPv4 address |
 |---|---|
