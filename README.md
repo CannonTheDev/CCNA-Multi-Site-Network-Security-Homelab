@@ -441,6 +441,8 @@ HOU-R1 now shows `access-class 10 in` on VTY 0–4 with local authentication, SS
 
 **DAL-R1** — ACL 10 contains the three IT permits and final deny, and applies inbound on both VTY ranges. Lines 0–4 show local authentication, SSH-only transport and a five-minute timeout. After correction, VTY 5–15 match VTY 0–4. Both ranges show `access-class 10 in`, `exec-timeout 5 0`, `login local` and `transport input ssh`. DAL-IT-PC2 (10.20.0.133) authenticated over SSH to DAL-R1 (10.20.0.193), reached the privileged EXEC prompt and exited normally. DAL-HR-PC1 (10.20.0.165) received a connection refusal from 10.20.0.193 before authentication. DAL-HR-PC1 timed out before authentication when connecting to DAL-SW1 (10.20.0.194). The timeout alone cannot distinguish VLAN 99 filtering from a switch-side restriction or connectivity issue. The successful IT login confirms SSH availability to Dallas IT. Startup configuration saves remain unverified.
 
+**DAL-SW2** — ACL 10 permits the three IT subnets and denies other sources. VTY 0–4 and 5–15 both show inbound access-class 10, local login, SSH-only transport and a five-minute idle timeout. The visible save preceded these edits. Live IT and HR SSH tests and a post-change save remain pending.
+
 | Hostname | IPv4 address |
 |---|---|
 | hou-srv01.cannon.test | 10.10.1.66 |
