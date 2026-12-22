@@ -435,7 +435,7 @@ HOU-R1 confirmed SSHv2, a 60-second authentication timeout and three retries. VT
 
 HOU-SW1 confirmed SSHv2 with a 60-second authentication timeout and three retries. VTY 0–4 and 5–15 both use local login, SSH-only transport and a five-minute idle timeout. Neither group showed an inbound access-class.
 
-HOU-R1 now shows `access-class 10 in` on VTY 0–4 with local authentication, SSH-only transport and the five-minute idle timeout intact. Standard ACL 10 permits 10.10.0.128/26, 10.20.0.128/27 and 10.30.0.128/26, then denies all other sources. Switch configuration and live SSH tests remain pending. The external host returned 3/4 replies and DNS resolved hou-srv01.cannon.test to 10.10.1.66 after an initial timeout.
+HOU-R1 now shows `access-class 10 in` on VTY 0–4 with local authentication, SSH-only transport and the five-minute idle timeout intact. Standard ACL 10 permits 10.10.0.128/26, 10.20.0.128/27 and 10.30.0.128/26, then denies all other sources. HOU-SW1 confirmed the same three IT permits and final deny in ACL 10. Both VTY ranges (0–4 and 5–15) show `access-class 10 in`, `login local`, `transport input ssh` and `exec-timeout 5 0`. Live SSH tests from IT and HR remain pending. The external host returned 3/4 replies and DNS resolved hou-srv01.cannon.test to 10.10.1.66 after an initial timeout.
 
 | Hostname | IPv4 address |
 |---|---|
