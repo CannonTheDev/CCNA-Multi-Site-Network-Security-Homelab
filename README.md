@@ -443,7 +443,7 @@ HOU-R1 now shows `access-class 10 in` on VTY 0–4 with local authentication, SS
 
 **DAL-SW2** — ACL 10 permits the three IT subnets and denies other sources. VTY 0–4 and 5–15 both show inbound access-class 10, local login, SSH-only transport and a five-minute idle timeout. The visible save preceded these edits. DAL-IT-PC2 (10.20.0.133) authenticated over SSH to DAL-SW2 (10.20.0.195), reached the privileged EXEC prompt and exited normally. DAL-HR-PC1 (10.20.0.165) timed out before authentication to DAL-SW2. Dallas IT logged in to all three Dallas devices while HR could not establish SSH to any of them. The switch timeouts do not isolate the enforcing ACL. The DAL-SW2 post-change save remains unverified.
 
-**HOU-SW2** — HOU-IT-PC2 authenticated to 10.10.1.83 over SSH after two rejected attempts, reached the privileged EXEC prompt and exited normally. Earlier output in the same window showed 10.10.0.140 with a /28 mask and 0.0.0.0 gateway. Current client settings, switch ACL and VTY configuration, and the HR SSH test remain to be verified.
+**HOU-SW2** — HOU-IT-PC2 authenticated to 10.10.1.83 over SSH after two rejected attempts, reached the privileged EXEC prompt and exited normally. Earlier output in the same window showed 10.10.0.140 with a /28 mask and 0.0.0.0 gateway. HOU-HR-PC1 timed out before authentication to 10.10.1.83. The VLAN 99 filter may have blocked SSH before it reached the switch. Current IT client settings and the switch ACL and VTY configuration remain to be verified.
 
 | Hostname | IPv4 address |
 |---|---|
