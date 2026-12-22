@@ -439,7 +439,7 @@ HOU-R1 now shows `access-class 10 in` on VTY 0–4 with local authentication, SS
 
 **DAL-SW1** — ACL 10 lists the three IT subnet permits once each, followed by deny any. VTY 0–4 and 5–15 both show inbound access-class 10, local login, SSH-only transport and a five-minute idle timeout. Live SSH tests and the startup configuration save remain unverified.
 
-**DAL-R1** — ACL 10 contains the three IT permits and final deny, and applies inbound on both VTY ranges. Lines 0–4 show local authentication, SSH-only transport and a five-minute timeout. Lines 5–15 show login and access-class 10 in, without the same explicit local authentication, SSH-only transport or idle timeout settings. Configuration alignment and live tests remain pending.
+**DAL-R1** — ACL 10 contains the three IT permits and final deny, and applies inbound on both VTY ranges. Lines 0–4 show local authentication, SSH-only transport and a five-minute timeout. After correction, VTY 5–15 match VTY 0–4. Both ranges show `access-class 10 in`, `exec-timeout 5 0`, `login local` and `transport input ssh`. Live Dallas SSH tests and startup configuration saves remain pending.
 
 | Hostname | IPv4 address |
 |---|---|
