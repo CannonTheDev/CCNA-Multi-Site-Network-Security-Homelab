@@ -439,7 +439,7 @@ HOU-R1 now shows `access-class 10 in` on VTY 0–4 with local authentication, SS
 
 **DAL-SW1** — ACL 10 lists the three IT subnet permits once each, followed by deny any. VTY 0–4 and 5–15 both show inbound access-class 10, local login, SSH-only transport and a five-minute idle timeout. Live SSH tests and the startup configuration save remain unverified.
 
-**DAL-R1** — ACL 10 contains the three IT permits and final deny, and applies inbound on both VTY ranges. Lines 0–4 show local authentication, SSH-only transport and a five-minute timeout. Lines 5–15 show login and access-class 10 in, without the same explicit local authentication, SSH-only transport or idle timeout settings. Configuration alignment and live tests remain pending. The external host returned 3/4 replies and DNS resolved hou-srv01.cannon.test to 10.10.1.66 after an initial timeout.
+**DAL-R1** — ACL 10 contains the three IT permits and final deny, and applies inbound on both VTY ranges. Lines 0–4 show local authentication, SSH-only transport and a five-minute timeout. Lines 5–15 show login and access-class 10 in, without the same explicit local authentication, SSH-only transport or idle timeout settings. Configuration alignment and live tests remain pending.
 
 | Hostname | IPv4 address |
 |---|---|
