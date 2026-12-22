@@ -433,7 +433,9 @@ HOU-IT-PC2 reached all six VLAN 99 switch addresses (10.10.1.82, 10.10.1.83, 10.
 
 HOU-R1 confirmed SSHv2, a 60-second authentication timeout and three retries. VTY 0–4 use local login, SSH-only transport and a five-minute idle timeout. No inbound access-class was shown on these lines. The VLAN 99 outbound ACL does not restrict sessions terminating on the router itself.
 
-HOU-SW1 confirmed SSHv2 with a 60-second authentication timeout and three retries. VTY 0–4 and 5–15 both use local login, SSH-only transport and a five-minute idle timeout. Neither group showed an inbound access-class. Source restrictions and live login tests remain pending. The external host returned 3/4 replies and DNS resolved hou-srv01.cannon.test to 10.10.1.66 after an initial timeout.
+HOU-SW1 confirmed SSHv2 with a 60-second authentication timeout and three retries. VTY 0–4 and 5–15 both use local login, SSH-only transport and a five-minute idle timeout. Neither group showed an inbound access-class.
+
+HOU-R1 now shows `access-class 10 in` on VTY 0–4 with local authentication, SSH-only transport and the five-minute idle timeout intact. Standard ACL 10 permits 10.10.0.128/26, 10.20.0.128/27 and 10.30.0.128/26, then denies all other sources. Switch configuration and live SSH tests remain pending. The external host returned 3/4 replies and DNS resolved hou-srv01.cannon.test to 10.10.1.66 after an initial timeout.
 
 | Hostname | IPv4 address |
 |---|---|
