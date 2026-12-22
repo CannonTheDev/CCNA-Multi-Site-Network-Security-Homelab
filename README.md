@@ -439,7 +439,7 @@ HOU-R1 now shows `access-class 10 in` on VTY 0–4 with local authentication, SS
 
 **DAL-SW1** — ACL 10 lists the three IT subnet permits once each, followed by deny any. VTY 0–4 and 5–15 both show inbound access-class 10, local login, SSH-only transport and a five-minute idle timeout. Live SSH tests and the startup configuration save remain unverified.
 
-**DAL-R1** — ACL 10 contains the three IT permits and final deny, and applies inbound on both VTY ranges. Lines 0–4 show local authentication, SSH-only transport and a five-minute timeout. After correction, VTY 5–15 match VTY 0–4. Both ranges show `access-class 10 in`, `exec-timeout 5 0`, `login local` and `transport input ssh`. DAL-IT-PC2 (10.20.0.133) authenticated over SSH to DAL-R1 (10.20.0.193), reached the privileged EXEC prompt and exited normally. Dallas HR denial checks, the authorized switch login and startup configuration saves remain pending.
+**DAL-R1** — ACL 10 contains the three IT permits and final deny, and applies inbound on both VTY ranges. Lines 0–4 show local authentication, SSH-only transport and a five-minute timeout. After correction, VTY 5–15 match VTY 0–4. Both ranges show `access-class 10 in`, `exec-timeout 5 0`, `login local` and `transport input ssh`. DAL-IT-PC2 (10.20.0.133) authenticated over SSH to DAL-R1 (10.20.0.193), reached the privileged EXEC prompt and exited normally. DAL-HR-PC1 (10.20.0.165) received a connection refusal from 10.20.0.193 before authentication. Both DAL-SW1 SSH tests and startup configuration saves remain pending.
 
 | Hostname | IPv4 address |
 |---|---|
