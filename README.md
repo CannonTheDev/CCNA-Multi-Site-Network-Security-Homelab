@@ -427,7 +427,11 @@ HOU-IT-PC2 reached all six VLAN 99 switch addresses (10.10.1.82, 10.10.1.83, 10.
 
 **Dallas management ACL** — DAL-R1 showed Gi0/0.99 up/up at 10.20.0.193/28 with DAL-MGMT-OUT outbound. The ACL permits Houston IT (10.10.0.128/26), Dallas IT (10.20.0.128/27) and Austin IT (10.30.0.128/26), then denies all other sources. Houston IT stayed at eight permit matches while deny any rose from no displayed matches to four. This is consistent with the four planned Houston HR probes. The deny counter alone does not identify the source.
 
-**Austin management ACL** — AUS-R1 showed Gi0/0.99 up/up at 10.30.1.1/28 with AUS-MGMT-OUT outbound. The three IT permits and final deny match the Dallas policy. Houston IT stayed at eight permit matches while deny any rose to four. All three sites showed both permit and deny matches. The counters alone do not identify the denied source or verify SSH access. The external host returned 3/4 replies and DNS resolved hou-srv01.cannon.test to 10.10.1.66 after an initial timeout.
+**Austin management ACL** — AUS-R1 showed Gi0/0.99 up/up at 10.30.1.1/28 with AUS-MGMT-OUT outbound. The three IT permits and final deny match the Dallas policy. Houston IT stayed at eight permit matches while deny any rose to four. All three sites showed both permit and deny matches. The counters alone do not identify the denied source or verify SSH access.
+
+### Phase 10E — SSH administrative access
+
+HOU-R1 confirmed SSHv2, a 60-second authentication timeout and three retries. VTY 0–4 use local login, SSH-only transport and a five-minute idle timeout. No inbound access-class was shown on these lines. The VLAN 99 outbound ACL does not restrict sessions terminating on the router itself. The external host returned 3/4 replies and DNS resolved hou-srv01.cannon.test to 10.10.1.66 after an initial timeout.
 
 | Hostname | IPv4 address |
 |---|---|
