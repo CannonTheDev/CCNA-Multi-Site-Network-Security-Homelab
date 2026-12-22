@@ -427,7 +427,7 @@ HOU-IT-PC2 reached all six VLAN 99 switch addresses (10.10.1.82, 10.10.1.83, 10.
 
 **Dallas management ACL** — DAL-R1 showed Gi0/0.99 up/up at 10.20.0.193/28 with DAL-MGMT-OUT outbound. The ACL permits Houston IT (10.10.0.128/26), Dallas IT (10.20.0.128/27) and Austin IT (10.30.0.128/26), then denies all other sources. A follow-up check showed eight matches on the Houston IT permit. No matches were displayed for the Dallas or Austin IT permits or the final deny. HR denial verification remains pending.
 
-**Austin management ACL** — AUS-R1 showed Gi0/0.99 up/up at 10.30.1.1/28 with AUS-MGMT-OUT outbound. The three IT permits and final deny match the Dallas policy. The follow-up check showed eight Houston IT permit matches and no displayed matches for Dallas IT, Austin IT or deny any. The Austin HR denial test remains pending. The external host returned 3/4 replies and DNS resolved hou-srv01.cannon.test to 10.10.1.66 after an initial timeout.
+**Austin management ACL** — AUS-R1 showed Gi0/0.99 up/up at 10.30.1.1/28 with AUS-MGMT-OUT outbound. The three IT permits and final deny match the Dallas policy. The follow-up check showed eight Houston IT permit matches and no displayed matches for Dallas IT, Austin IT or deny any. Verification that Austin blocks Houston HR remains pending. The external host returned 3/4 replies and DNS resolved hou-srv01.cannon.test to 10.10.1.66 after an initial timeout.
 
 | Hostname | IPv4 address |
 |---|---|
