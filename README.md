@@ -445,7 +445,7 @@ HOU-R1 now shows `access-class 10 in` on VTY 0–4 with local authentication, SS
 
 **HOU-SW2** — HOU-IT-PC2 authenticated to 10.10.1.83 over SSH after two rejected attempts, reached the privileged EXEC prompt and exited normally. Earlier output in the same window showed 10.10.0.140 with a /28 mask and 0.0.0.0 gateway. HOU-HR-PC1 timed out before authentication to 10.10.1.83. The VLAN 99 filter may have blocked SSH before it reached the switch. HOU-SW2 confirmed the three IT subnet permits followed by deny any in ACL 10. VTY 0–4 and 5–15 both show inbound access-class 10, local login, SSH-only transport and a five-minute idle timeout. The Houston IT permit showed four matches and the deny showed none. The post-change save and current IT client IP settings remain unverified.
 
-**AUS-R1, AUS-SW1 and AUS-SW2** — On each device, ACL 10 permits the Houston, Dallas and Austin IT subnets followed by deny any. Both VTY ranges (0–4 and 5–15) show inbound access-class 10, local login, SSH-only transport and a five-minute idle timeout. Live SSH checks and the post-change save remain pending.
+**AUS-R1, AUS-SW1 and AUS-SW2** — On each device, ACL 10 permits the Houston, Dallas and Austin IT subnets followed by deny any. Both VTY ranges (0–4 and 5–15) show inbound access-class 10, local login, SSH-only transport and a five-minute idle timeout. AUS-IT-PC2 (10.30.0.140) authenticated to 10.30.1.1 and reached the AUS-R1 privileged prompt. Three subsequent SSH attempts originated from the router CLI and were refused. The IT workstation still needs to test both switches directly. HR checks and post-change saves remain pending.
 
 | Hostname | IPv4 address |
 |---|---|
