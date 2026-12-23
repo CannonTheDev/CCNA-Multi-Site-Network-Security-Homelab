@@ -453,7 +453,7 @@ Fa0/1–6 are connected to IT, HR, Finance, NOC, server and guest endpoints on V
 
 ### Phase 11A — HOU-SW1 port security
 
-Fa0/1–6 each showed a one-address limit, shutdown on violation, zero learned addresses and zero violations. Fa0/1 was secure-up. Sticky learning still needs verification after endpoint traffic.
+Fa0/1–6 each showed a one-address limit, shutdown on violation, zero learned addresses and zero violations. Fa0/1 was secure-up. After endpoint traffic, `show port-security address` listed six SecureSticky entries, one on each of Fa0/1–6 in VLANs 10, 20, 30, 40, 50 and 60 respectively. `show vlan brief` still listed all 17 unused ports in VLAN 1 and none in VLAN 999.
 
 | Hostname | IPv4 address |
 |---|---|
