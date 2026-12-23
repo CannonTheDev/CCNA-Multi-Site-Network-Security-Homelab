@@ -447,6 +447,10 @@ HOU-R1 now shows `access-class 10 in` on VTY 0–4 with local authentication, SS
 
 **AUS-R1, AUS-SW1 and AUS-SW2** — On each device, ACL 10 permits the Houston, Dallas and Austin IT subnets followed by deny any. Both VTY ranges (0–4 and 5–15) show inbound access-class 10, local login, SSH-only transport and a five-minute idle timeout. AUS-IT-PC2 (10.30.0.140) authenticated to 10.30.1.1 and reached the AUS-R1 privileged prompt. Three subsequent SSH attempts originated from the router CLI and were refused. AUS-IT-PC2 also opened separate SSH sessions from its PC prompt to AUS-SW1 (10.30.1.2) and AUS-SW2 (10.30.1.3), reaching both privileged prompts. IT SSH access is confirmed on all nine devices. AUS-HR-PC1 (10.30.0.200) received a refusal from AUS-R1 and timed out on both Austin switches before authentication. DNS resolved hou-srv01.cannon.test to 10.10.1.66 and all four pings to 198.51.100.1 succeeded. All nine devices passed the local IT and HR SSH tests. Post-change saves remain unverified.
 
+### Phase 11 — HOU-SW1 baseline before port hardening
+
+Fa0/1–6 are connected to IT, HR, Finance, NOC, server and guest endpoints on VLANs 10–60 respectively. Po1 is an active LACP trunk with Fa0/23 and Fa0/24 bundled. VLAN 999 (PARKING_LOT) exists and has no assigned ports. Fa0/7–22 and Gi0/2 belong to VLAN 1. Only Fa0/7–20 were visible as disconnected. Verify remaining link states and trunk assignments before shutdown.
+
 | Hostname | IPv4 address |
 |---|---|
 | hou-srv01.cannon.test | 10.10.1.66 |
