@@ -459,6 +459,8 @@ Fa0/1–6 each showed a one-address limit, shutdown on violation, zero learned a
 
 `show vlan brief` and `show interfaces status` confirmed that all 17 unused ports (Fa0/7–22 and Gi0/2) were disabled in VLAN 999 (PARKING_LOT). VLAN 1 had no listed access ports. Fa0/1–6, Po1, Fa0/23–24 and Gi0/1 remained connected.
 
+HOU-SW1 saved its running configuration to startup configuration successfully. Before a violation was observed, Fa0/6 showed Secure-up on VLAN 60 with one sticky address, a one-address maximum, shutdown mode and zero violations.
+
 | Hostname | IPv4 address |
 |---|---|
 | hou-srv01.cannon.test | 10.10.1.66 |
