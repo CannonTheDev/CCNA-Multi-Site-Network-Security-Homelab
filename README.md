@@ -449,7 +449,11 @@ HOU-R1 now shows `access-class 10 in` on VTY 0–4 with local authentication, SS
 
 ### Phase 11 — HOU-SW1 baseline before port hardening
 
-Fa0/1–6 are connected to IT, HR, Finance, NOC, server and guest endpoints on VLANs 10–60 respectively. Po1 is an active LACP trunk with Fa0/23 and Fa0/24 bundled. VLAN 999 (PARKING_LOT) exists and has no assigned ports. Fa0/7–22 and Gi0/2 belong to VLAN 1. Only Fa0/7–20 were visible as disconnected. Po1 and Gi0/1 are trunking with 802.1Q and native VLAN 1. Both forward VLANs 10, 20, 30, 40, 50, 60 and 99. VLAN 999 is excluded. Link states for Fa0/21–22 and Gi0/2 remain unverified.
+Fa0/1–6 are connected to IT, HR, Finance, NOC, server and guest endpoints on VLANs 10–60 respectively. Po1 is an active LACP trunk with Fa0/23 and Fa0/24 bundled. VLAN 999 (PARKING_LOT) exists and has no assigned ports. Fa0/7–22 and Gi0/2 belong to VLAN 1. Po1 and Gi0/1 are trunking with 802.1Q and native VLAN 1. Both forward VLANs 10, 20, 30, 40, 50, 60 and 99. VLAN 999 is excluded. The full interface listing confirmed Fa0/7–22 and Gi0/2 were disconnected in VLAN 1. Moving these 17 ports to VLAN 999 and shutting them down remains pending.
+
+### Phase 11A — HOU-SW1 port security
+
+Fa0/1–6 each showed a one-address limit, shutdown on violation, zero learned addresses and zero violations. Fa0/1 was secure-up. Sticky learning still needs verification after endpoint traffic.
 
 | Hostname | IPv4 address |
 |---|---|
