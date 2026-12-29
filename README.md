@@ -471,7 +471,7 @@ After `shutdown` and `no shutdown`, Fa0/6 returned to `Secure-up` with port secu
 
 ### Phase 11G — HOU-SW2 baseline
 
-Po1 was active with Fa0/23 and Fa0/24 bundled via LACP. Fa0/1–6 belonged to VLANs 10, 20, 30, 40, 50 and 60 respectively. Fa0/7–22 and Gi0/1–2 belonged to VLAN 1. VLAN 999 had no listed ports. `show port-security` returned no entries. Interface status and trunk forwarding remain to be checked.
+Po1 was active with Fa0/23 and Fa0/24 bundled via LACP. Fa0/1–6 belonged to VLANs 10, 20, 30, 40, 50 and 60 respectively. Fa0/7–22 and Gi0/1–2 belonged to VLAN 1. VLAN 999 had no listed ports. `show port-security` returned no entries. Fa0/1–6 were connected and all 18 ports in VLAN 1 showed `notconnect`. Po1 was the only listed 802.1Q trunk, with native VLAN 1 and VLANs 10, 20, 30, 40, 50, 60 and 99 allowed and active. The spanning-tree forwarding list was outside the capture.
 
 | Hostname | IPv4 address |
 |---|---|
