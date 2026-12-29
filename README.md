@@ -513,7 +513,7 @@ After hardening, Fa0/1–3 and Fa0/6 each showed one SecureSticky address, a one
 
 The 26 endpoint ports, 115 disabled ports, 12 physical LACP member ports and three router uplinks account for all 156 physical switch ports. All three inter-switch bundles were operational. The violation and recovery test covered HOU-SW1 Fa0/6 only.
 
-The screenshots confirm startup saves on both Houston switches. Dallas and Austin saves and per-port PortFast and BPDU Guard settings still need verification.
+The screenshots confirm startup saves on both Houston switches. Dallas and Austin saves remain unverified. On AUS-SW2, the running configuration shows PortFast and BPDU Guard on Fa0/3 and Fa0/6. A cropped block also shows both commands and matches the sticky MAC previously recorded on Fa0/2. Fa0/1 and the other five switches still need per-port verification.
 
 
 | Hostname | IPv4 address |
