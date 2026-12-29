@@ -547,7 +547,20 @@ AUS-SW1 exposed global DHCP snooping options but rejected `ip ?` in Port-channel
 
 ### Phase 12H — Austin DHCP snooping expansion
 
-AUS-SW1 reported DHCP snooping enabled on VLANs 10, 20, 30 and 60. Gi0/1 was trusted, Fa0/1 and Po1 were untrusted, and Option 82 insertion remained disabled. HR, Finance and Guest client renewals and binding checks are pending. This test does not establish why renewal failed on AUS-SW2.
+AUS-SW1 reported DHCP snooping enabled on VLANs 10, 20, 30 and 60. Gi0/1 was trusted, Fa0/1 and Po1 were untrusted, and Option 82 insertion remained disabled. 
+
+### Phase 12I — Austin binding verification
+
+AUS-SW1 listed four local bindings. Each lease displayed 0 seconds. No downstream bindings appeared on Po1.
+
+| VLAN | Interface | IPv4 address |
+|---|---|---|
+| 10 IT | Fa0/1 | 10.30.0.150 |
+| 20 HR | Fa0/2 | 10.30.0.200 |
+| 30 Finance | Fa0/3 | 10.30.0.230 |
+| 60 Guest | Fa0/6 | 10.30.0.10 |
+
+Client renewal and ping results for HR, Finance and Guest remain unconfirmed. This test does not establish why renewal failed on AUS-SW2.
 
 
 | Hostname | IPv4 address |
