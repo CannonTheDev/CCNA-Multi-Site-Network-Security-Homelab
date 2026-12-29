@@ -574,7 +574,11 @@ The next client check showed an autoconfiguration address of 169.254.0.1/16 and 
 
 ### Phase 12M — VLAN 70 enforcement test
 
-AUS-TEST-PC released its lease, reported DHCP request failures and showed 0.0.0.0 on FastEthernet0. The client result alone cannot distinguish a dropped Discover from a blocked Offer. After trust was removed from Fa0/4, AUS-SW1 showed Fa0/4 and Fa0/5 untrusted, Gi0/1 trusted and snooping enabled on VLANs 10, 20, 30, 60 and 70. The binding count fell from five to four after the lease release and failed renewal. The four department entries remained and VLAN 70 had no replacement binding. A post-change trace is needed to identify the dropped message. This test does not establish why renewal failed on AUS-SW2.
+AUS-TEST-PC released its lease, reported DHCP request failures and showed 0.0.0.0 on FastEthernet0. The client result alone cannot distinguish a dropped Discover from a blocked Offer. After trust was removed from Fa0/4, AUS-SW1 showed Fa0/4 and Fa0/5 untrusted, Gi0/1 trusted and snooping enabled on VLANs 10, 20, 30, 60 and 70. The binding count fell from five to four after the lease release and failed renewal. The four department entries remained and VLAN 70 had no replacement binding.
+
+### Phase 12N — Packet-level result
+
+After Fa0/4 trust was removed, Packet Tracer reported that AUS-SW1 dropped the DHCP Discover from AUS-TEST-PC on Fa0/5 because it found no functional trusted port for that exchange. VLAN 70 was isolated from the trusted Gi0/1 uplink. The Discover never reached the test server, so this trace confirms a client Discover drop only. Blocking a server Offer remains untested. This test does not establish why renewal failed on AUS-SW2.
 
 
 | Hostname | IPv4 address |
