@@ -582,7 +582,11 @@ After Fa0/4 trust was removed, Packet Tracer reported that AUS-SW1 dropped the D
 
 ### Phase 12O — Austin test cleanup
 
-Fa0/4 and Fa0/5 returned to VLAN 999, disabled and untrusted. All 19 unused ports were disabled. Snooping remained enabled on VLANs 10, 20, 30 and 60 with Gi0/1 trusted and four local bindings retained. Po1 and Gi0/1 remained connected. VLAN 70 was absent from the snooping list. The cropped VLAN database output did not confirm deletion of VLAN 70. This test does not establish why renewal failed on AUS-SW2.
+Fa0/4 and Fa0/5 returned to VLAN 999, disabled and untrusted. All 19 unused ports were disabled. Snooping remained enabled on VLANs 10, 20, 30 and 60 with Gi0/1 trusted and four local bindings retained. Po1 and Gi0/1 remained connected. VLAN 70 was absent from the snooping list. The cropped VLAN database output did not confirm deletion of VLAN 70.
+
+### Phase 12P — Dallas DHCP snooping baseline
+
+DAL-SW1 listed no snooping VLANs, no trusted interfaces and zero bindings. Option 82 insertion was enabled. Gi0/1 and Po1 forwarded VLANs 10, 20, 60 and 99. Po1(SU) had Fa0/23 and Fa0/24 bundled via LACP. Local access ports were Fa0/1 (IT), Fa0/2 (HR) and Fa0/6 (Guest). This test does not establish why renewal failed on AUS-SW2.
 
 
 | Hostname | IPv4 address |
