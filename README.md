@@ -491,6 +491,8 @@ After hardening, Fa0/1, Fa0/2 and Fa0/6 each showed one SecureSticky address, a 
 
 Fa0/1, Fa0/2, Fa0/3 and Fa0/6 were assigned to IT (10), HR (20), Finance (30) and Guest (60), respectively. VLAN 1 listed 19 ports (Fa0/4–5, Fa0/7–22 and Gi0/2). VLAN 999 had no listed ports. Po1(SU) showed both LACP members bundled on Fa0/23–24. `show port-security` returned no entries. All four endpoint ports were connected and all 19 VLAN 1 ports showed `notconnect`. Po1 and Gi0/1 (AUS-R1) were 802.1Q trunks with native VLAN 1, forwarding VLANs 10, 20, 30, 60 and 99.
 
+The initial post-change check showed a one-address limit, shutdown enforcement, zero learned addresses and zero violations on Fa0/1–3 and Fa0/6. Fa0/4–5 and Fa0/7–20 were disabled in VLAN 999. Po1 remained connected. Sticky learning, the remaining three unused ports, Gi0/1 and LACP membership still need verification.
+
 | Hostname | IPv4 address |
 |---|---|
 | hou-srv01.cannon.test | 10.10.1.66 |
