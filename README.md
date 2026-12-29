@@ -467,7 +467,7 @@ On VLAN 60, Fa0/6 had learned the authorized guest MAC `0001.639C.3D37`. Traffic
 
 ### Phase 11F — HOU-SW1 guest port recovery
 
-After `shutdown` and `no shutdown`, Fa0/6 returned to `Secure-up` with port security enabled and the violation counter at zero. The original guest MAC `0001.639C.3D37` appeared as SecureSticky on VLAN 60. All six access ports retained one sticky entry each. Guest DHCP renewal and simulated internet connectivity remain to be verified.
+After `shutdown` and `no shutdown`, Fa0/6 returned to `Secure-up` with port security enabled and the violation counter at zero. The original guest MAC `0001.639C.3D37` appeared as SecureSticky on VLAN 60. All six access ports retained one sticky entry each. HOU-GUEST-PC1 renewed its DHCP lease (10.10.0.10/25, gateway 10.10.0.1, DNS 10.10.1.67). The first ping to 198.51.100.1 timed out and the next three received replies. A repeat ping and the post-recovery guest isolation check against 10.10.1.82 remain pending.
 
 | Hostname | IPv4 address |
 |---|---|
