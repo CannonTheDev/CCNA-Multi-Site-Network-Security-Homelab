@@ -564,7 +564,11 @@ The operator confirmed successful renewals and pings to 198.51.100.1 on all six 
 
 ### Phase 12J — Isolated DHCP test setup
 
-AUS-ROGUE-DHCP and AUS-TEST-PC were cabled to AUS-SW1 with both links down. AUS-SW1 reported both Fa0/4 and Fa0/5 up as the only access ports in VLAN 70 (DHCP-TEST). Both Po1 and Gi0/1 excluded VLAN 70. Snooping remained enabled only on VLANs 10, 20, 30 and 60. The baseline lease and enforcement test remain pending. This test does not establish why renewal failed on AUS-SW2.
+AUS-ROGUE-DHCP and AUS-TEST-PC were cabled to AUS-SW1 with both links down. AUS-SW1 reported both Fa0/4 and Fa0/5 up as the only access ports in VLAN 70 (DHCP-TEST). Both Po1 and Gi0/1 excluded VLAN 70. Snooping remained enabled only on VLANs 10, 20, 30 and 60. 
+
+### Phase 12K — Initial VLAN 70 baseline
+
+AUS-TEST-PC reported 0.0.0.0 and DHCP renewal failed. All four pings to 192.168.70.2 timed out while the client lacked an IPv4 address. Server reachability and DHCP service remain unverified. This result does not demonstrate snooping enforcement. This test does not establish why renewal failed on AUS-SW2.
 
 
 | Hostname | IPv4 address |
