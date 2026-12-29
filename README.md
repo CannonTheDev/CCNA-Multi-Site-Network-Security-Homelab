@@ -485,6 +485,8 @@ After configuration, only Fa0/6 (Guest) showed a SecureSticky entry. Fa0/1 and F
 
 Fa0/1 (IT), Fa0/2 (HR) and Fa0/6 (Guest) were connected. All 21 unused ports (Fa0/3–5, Fa0/7–22 and Gi0/1–2) showed `notconnect` in VLAN 1. Po1 was the only 802.1Q trunk and forwarded VLANs 10, 20, 60 and 99 with native VLAN 1. Fa0/23–24 were bundled via LACP. VLAN 999 was empty and port security showed no entries. No endpoint addresses appeared on the local access ports in the baseline MAC table.
 
+After hardening, Fa0/1, Fa0/2 and Fa0/6 each showed one SecureSticky address, a one-address maximum, shutdown enforcement and zero violations. The Fa0/1 address matched DAL-IT-PC2, previously seen via Po1 on DAL-SW1. All 21 unused ports were disabled in VLAN 999. Po1(SU) remained connected with Fa0/23(P) and Fa0/24(P) bundled.
+
 | Hostname | IPv4 address |
 |---|---|
 | hou-srv01.cannon.test | 10.10.1.66 |
