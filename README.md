@@ -493,6 +493,10 @@ Fa0/1, Fa0/2, Fa0/3 and Fa0/6 were assigned to IT (10), HR (20), Finance (30) an
 
 The initial post-change check showed a one-address limit, shutdown enforcement, zero learned addresses and zero violations on Fa0/1–3 and Fa0/6. Fa0/4–5 and Fa0/7–20 were disabled in VLAN 999. Po1 remained connected. The follow-up check confirmed one SecureSticky address on each of Fa0/1–3 and Fa0/6, with zero violations. All 19 unused ports (Fa0/4–5, Fa0/7–22 and Gi0/2) were disabled in VLAN 999. Gi0/1 remained connected as a trunk to AUS-R1 and Po1(SU) retained both LACP members, Fa0/23(P) and Fa0/24(P).
 
+### Phase 11K — AUS-SW2 baseline
+
+Fa0/1–3 and Fa0/6 were connected in VLANs 10, 20, 30 and 60 respectively. Fa0/4–5 and Fa0/7–20 showed `notconnect`. VLAN 1 also listed Fa0/21–22 and Gi0/1–2, whose link states remain unverified. Po1(SU) had both LACP members bundled on Fa0/23–24. VLAN 999 was empty and `show port-security` returned no entries. Trunk forwarding remains to be verified.
+
 | Hostname | IPv4 address |
 |---|---|
 | hou-srv01.cannon.test | 10.10.1.66 |
