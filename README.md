@@ -483,7 +483,7 @@ After configuration, only Fa0/6 (Guest) showed a SecureSticky entry. Fa0/1 and F
 
 ### Phase 11I — DAL-SW2 baseline
 
-Fa0/1 (IT), Fa0/2 (HR) and Fa0/6 (Guest) were connected. Fa0/3–5 and Fa0/7–20 were disconnected. Fa0/21–22 and Gi0/1–2 were listed in VLAN 1, with link status still unconfirmed. Po1(SU) had both LACP members bundled on Fa0/23–24. VLAN 999 was empty and port security showed no entries. Trunk forwarding and endpoint identities remain to be checked.
+Fa0/1 (IT), Fa0/2 (HR) and Fa0/6 (Guest) were connected. All 21 unused ports (Fa0/3–5, Fa0/7–22 and Gi0/1–2) showed `notconnect` in VLAN 1. Po1 was the only 802.1Q trunk and forwarded VLANs 10, 20, 60 and 99 with native VLAN 1. Fa0/23–24 were bundled via LACP. VLAN 999 was empty and port security showed no entries. No endpoint addresses appeared on the local access ports in the baseline MAC table.
 
 | Hostname | IPv4 address |
 |---|---|
