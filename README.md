@@ -568,7 +568,7 @@ AUS-ROGUE-DHCP and AUS-TEST-PC were cabled to AUS-SW1 with both links down. AUS-
 
 ### Phase 12K — Initial VLAN 70 baseline
 
-AUS-TEST-PC reported 0.0.0.0 and DHCP renewal failed. All four pings to 192.168.70.2 timed out while the client lacked an IPv4 address. Server reachability and DHCP service remain unverified. This result does not demonstrate snooping enforcement. This test does not establish why renewal failed on AUS-SW2.
+AUS-TEST-PC reported 0.0.0.0 and DHCP renewal failed. All four pings to 192.168.70.2 timed out while the client lacked an IPv4 address. A subsequent ping from AUS-TEST-PC to 192.168.70.2 returned all four replies, confirming local reachability. No successful DHCP lease was shown. The DHCP service and pool still need verification before testing snooping enforcement. This test does not establish why renewal failed on AUS-SW2.
 
 
 | Hostname | IPv4 address |
