@@ -495,7 +495,7 @@ The initial post-change check showed a one-address limit, shutdown enforcement, 
 
 ### Phase 11K — AUS-SW2 baseline
 
-Fa0/1–3 and Fa0/6 were connected in VLANs 10, 20, 30 and 60 respectively. Fa0/4–5 and Fa0/7–20 showed `notconnect`. VLAN 1 also listed Fa0/21–22 and Gi0/1–2, whose link states remain unverified. Po1(SU) had both LACP members bundled on Fa0/23–24. VLAN 999 was empty and `show port-security` returned no entries. Trunk forwarding remains to be verified.
+Fa0/1–3 and Fa0/6 were connected in VLANs 10, 20, 30 and 60 respectively. All 20 unused ports (Fa0/4–5, Fa0/7–22 and Gi0/1–2) showed `notconnect` in VLAN 1. Po1 was the only 802.1Q trunk, forwarding VLANs 10, 20, 30, 60 and 99 with native VLAN 1. Both LACP members (Fa0/23–24) were bundled. VLAN 999 was empty and `show port-security` returned no entries.
 
 | Hostname | IPv4 address |
 |---|---|
