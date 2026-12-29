@@ -461,6 +461,10 @@ Fa0/1–6 each showed a one-address limit, shutdown on violation, zero learned a
 
 HOU-SW1 saved its running configuration to startup configuration successfully. Before a violation was observed, Fa0/6 showed Secure-up on VLAN 60 with one sticky address, a one-address maximum, shutdown mode and zero violations.
 
+### Phase 11E — HOU-SW1 port security violation
+
+On VLAN 60, Fa0/6 had learned the authorized guest MAC `0001.639C.3D37`. Traffic from `00D0.BA06.2712` triggered a port security violation. The switch logged `psecure-violation` and placed Fa0/6 in the err-disabled state. `show port-security interface fa0/6` confirmed `Secure-shutdown`, one sticky address and one violation. Recovery and guest connectivity remain to be verified.
+
 | Hostname | IPv4 address |
 |---|---|
 | hou-srv01.cannon.test | 10.10.1.66 |
