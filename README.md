@@ -519,7 +519,11 @@ The screenshots confirm startup saves on both Houston switches. Dallas and Austi
 
 The switch recognized both status commands. DHCP snooping was globally disabled with no configured VLANs and Option 82 insertion enabled. Dynamic ARP Inspection had no active or enabled VLANs. Enforcement has not been tested.
 
-Packet Tracer rejected `ip dhcp snooping trust` under Port-channel1 on AUS-SW2. The subsequent status check still showed snooping disabled and no trusted interfaces listed. AUS-SW2 accepted `ip dhcp snooping trust` on Fa0/23–24. Both interfaces showed trusted with unlimited rate limits, and Po1(SU) retained both LACP members. Global snooping remained disabled with no VLANs configured. DHCP forwarding and binding creation remain untested.
+Packet Tracer rejected `ip dhcp snooping trust` under Port-channel1 on AUS-SW2. The subsequent status check still showed snooping disabled and no trusted interfaces listed. AUS-SW2 accepted `ip dhcp snooping trust` on Fa0/23–24. Both interfaces showed trusted with unlimited rate limits, and Po1(SU) retained both LACP members. Global snooping remained disabled with no VLANs configured. 
+
+### Phase 12B — VLAN 10 DHCP renewal test
+
+AUS-IT-PC2 matched the sticky MAC on AUS-SW2 Fa0/1. It received four ping replies from 198.51.100.1 before releasing its lease. Renewal failed and the IPv4 address and gateway remained 0.0.0.0. The switch settings during the test, binding table, cause and recovery remain unverified.
 
 
 | Hostname | IPv4 address |
