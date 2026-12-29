@@ -479,6 +479,8 @@ After hardening, Fa0/1–6 each showed one SecureSticky address, a limit of one,
 
 Fa0/1, Fa0/2 and Fa0/6 were assigned to IT (10), HR (20) and Guest (60), respectively. Fa0/3–5, Fa0/7–22 and Gi0/2 were in VLAN 1. VLAN 999 had no listed members. LACP showed `Po1(SU)` with `Fa0/23(P)` and `Fa0/24(P)`. `show port-security` returned no entries. Fa0/1, Fa0/2 and Fa0/6 were connected. All 20 VLAN 1 access ports showed `notconnect`. Both Po1 and Gi0/1 (DAL-R1) were 802.1Q trunks with native VLAN 1, forwarding VLANs 10, 20, 60 and 99.
 
+After configuration, only Fa0/6 (Guest) showed a SecureSticky entry. Fa0/1 and Fa0/2 were connected but had no sticky entries in the table. Fa0/3–5 and Fa0/7–20 showed disabled in VLAN 999 (17 ports). Po1(SU) retained both LACP members. Fa0/21–22, Gi0/2 and the Gi0/1 uplink still need post-change verification.
+
 | Hostname | IPv4 address |
 |---|---|
 | hou-srv01.cannon.test | 10.10.1.66 |
