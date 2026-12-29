@@ -489,7 +489,7 @@ After hardening, Fa0/1, Fa0/2 and Fa0/6 each showed one SecureSticky address, a 
 
 ### Phase 11J — AUS-SW1 baseline
 
-Fa0/1, Fa0/2, Fa0/3 and Fa0/6 were assigned to IT (10), HR (20), Finance (30) and Guest (60), respectively. VLAN 1 listed 19 ports (Fa0/4–5, Fa0/7–22 and Gi0/2). VLAN 999 had no listed ports. Po1(SU) showed both LACP members bundled on Fa0/23–24. `show port-security` returned no entries. Full link status and trunk forwarding remain to be verified.
+Fa0/1, Fa0/2, Fa0/3 and Fa0/6 were assigned to IT (10), HR (20), Finance (30) and Guest (60), respectively. VLAN 1 listed 19 ports (Fa0/4–5, Fa0/7–22 and Gi0/2). VLAN 999 had no listed ports. Po1(SU) showed both LACP members bundled on Fa0/23–24. `show port-security` returned no entries. All four endpoint ports were connected and all 19 VLAN 1 ports showed `notconnect`. Po1 and Gi0/1 (AUS-R1) were 802.1Q trunks with native VLAN 1, forwarding VLANs 10, 20, 30, 60 and 99.
 
 | Hostname | IPv4 address |
 |---|---|
