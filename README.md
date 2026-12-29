@@ -497,6 +497,8 @@ The initial post-change check showed a one-address limit, shutdown enforcement, 
 
 Fa0/1–3 and Fa0/6 were connected in VLANs 10, 20, 30 and 60 respectively. All 20 unused ports (Fa0/4–5, Fa0/7–22 and Gi0/1–2) showed `notconnect` in VLAN 1. Po1 was the only 802.1Q trunk, forwarding VLANs 10, 20, 30, 60 and 99 with native VLAN 1. Both LACP members (Fa0/23–24) were bundled. VLAN 999 was empty and `show port-security` returned no entries.
 
+After hardening, Fa0/1–3 and Fa0/6 each showed one SecureSticky address, a one-address maximum, shutdown enforcement and zero violations. Fa0/4–5 and Fa0/7–20 were disabled in VLAN 999 (16 ports). Po1 was connected as a trunk. Post-change checks remain for Fa0/21–22, Gi0/1–2, LACP membership and trunk forwarding.
+
 | Hostname | IPv4 address |
 |---|---|
 | hou-srv01.cannon.test | 10.10.1.66 |
