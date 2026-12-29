@@ -568,7 +568,7 @@ AUS-ROGUE-DHCP and AUS-TEST-PC were cabled to AUS-SW1 with both links down. AUS-
 
 ### Phase 12K — Initial VLAN 70 baseline
 
-AUS-TEST-PC reported 0.0.0.0 and DHCP renewal failed. All four pings to 192.168.70.2 timed out while the client lacked an IPv4 address. A subsequent ping from AUS-TEST-PC to 192.168.70.2 returned all four replies, confirming local reachability. No successful DHCP lease was shown. The DHCP service was on. DHCP-Test covered 192.168.70.100–109/24. The default serverPool started at the network address 192.168.70.0 with 512 users, overlapping the test range and exceeding the subnet capacity. A single-pool retest is pending. The cause of the failed lease remains unconfirmed. This test does not establish why renewal failed on AUS-SW2.
+AUS-TEST-PC reported 0.0.0.0 and DHCP renewal failed. All four pings to 192.168.70.2 timed out while the client lacked an IPv4 address. A subsequent ping from AUS-TEST-PC to 192.168.70.2 returned all four replies, confirming local reachability. No successful DHCP lease was shown. The DHCP service was on. DHCP-Test covered 192.168.70.100–109/24. The default serverPool started at the network address 192.168.70.0 with 512 users, overlapping the test range and exceeding the subnet capacity. Follow-up screenshots confirmed a static server address of 192.168.70.2/24 and DHCP enabled on FastEthernet0 with only serverPool (192.168.70.100–109/24). The client still reported DHCP failures. The overlap is resolved, but the cause of the failed lease remains unconfirmed. This test does not establish why renewal failed on AUS-SW2.
 
 
 | Hostname | IPv4 address |
