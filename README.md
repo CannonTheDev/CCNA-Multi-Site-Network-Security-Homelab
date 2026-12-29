@@ -481,6 +481,10 @@ Fa0/1, Fa0/2 and Fa0/6 were assigned to IT (10), HR (20) and Guest (60), respect
 
 After configuration, only Fa0/6 (Guest) showed a SecureSticky entry. Fa0/1 and Fa0/2 were connected but had no sticky entries in the table. All 20 unused ports (Fa0/3–5, Fa0/7–22 and Gi0/2) were disabled in VLAN 999. Gi0/1 remained connected as a trunk to DAL-R1 and Po1(SU) retained both LACP members. Fa0/1 and Fa0/2 were Secure-up with zero learned addresses and zero violations. DAL-SW1 learned the previously observed DAL-IT-PC2 MAC on Po1 in VLAN 10, despite the Fa0/1 description. The follow-up check confirmed one SecureSticky address on each of Fa0/1 (IT), Fa0/2 (HR) and Fa0/6 (Guest). All three ports showed a one-address maximum, shutdown enforcement and zero violations. Endpoint labels still need to be matched against workstation MAC addresses before renaming ports.
 
+### Phase 11I — DAL-SW2 baseline
+
+Fa0/1 (IT), Fa0/2 (HR) and Fa0/6 (Guest) were connected. Fa0/3–5 and Fa0/7–20 were disconnected. Fa0/21–22 and Gi0/1–2 were listed in VLAN 1, with link status still unconfirmed. Po1(SU) had both LACP members bundled on Fa0/23–24. VLAN 999 was empty and port security showed no entries. Trunk forwarding and endpoint identities remain to be checked.
+
 | Hostname | IPv4 address |
 |---|---|
 | hou-srv01.cannon.test | 10.10.1.66 |
