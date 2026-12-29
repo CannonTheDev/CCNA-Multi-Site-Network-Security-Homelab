@@ -543,7 +543,11 @@ The visible events at 0.666–0.671 seconds show DHCP traffic from AUS-IT-PC2 th
 
 A later client check showed two completed renewals on AUS-IT-PC2 with 10.30.0.147/26, gateway 10.30.0.129, DHCP server 10.10.1.66 and DNS 10.10.1.67. All four pings to 198.51.100.1 succeeded. The follow-up AUS-SW1 table still listed only PC1 (10.30.0.150 on Fa0/1). No entry appeared for PC2 (0001.96A4.AE6D, 10.30.0.147). Client connectivity recovered, but downstream binding coverage remains incomplete.
 
-AUS-SW1 exposed global DHCP snooping options but rejected `ip ?` in Port-channel1 configuration mode. This confirms a CLI limitation in the lab, not the cause of the missing binding. The upstream trust point on AUS-SW1 remains Gi0/1 toward the router. This test does not establish why renewal failed on AUS-SW2.
+AUS-SW1 exposed global DHCP snooping options but rejected `ip ?` in Port-channel1 configuration mode. This confirms a CLI limitation in the lab, not the cause of the missing binding. The upstream trust point on AUS-SW1 remains Gi0/1 toward the router.
+
+### Phase 12H — Austin DHCP snooping expansion
+
+AUS-SW1 reported DHCP snooping enabled on VLANs 10, 20, 30 and 60. Gi0/1 was trusted, Fa0/1 and Po1 were untrusted, and Option 82 insertion remained disabled. HR, Finance and Guest client renewals and binding checks are pending. This test does not establish why renewal failed on AUS-SW2.
 
 
 | Hostname | IPv4 address |
