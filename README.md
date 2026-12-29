@@ -487,6 +487,10 @@ Fa0/1 (IT), Fa0/2 (HR) and Fa0/6 (Guest) were connected. All 21 unused ports (Fa
 
 After hardening, Fa0/1, Fa0/2 and Fa0/6 each showed one SecureSticky address, a one-address maximum, shutdown enforcement and zero violations. The Fa0/1 address matched DAL-IT-PC2, previously seen via Po1 on DAL-SW1. All 21 unused ports were disabled in VLAN 999. Po1(SU) remained connected with Fa0/23(P) and Fa0/24(P) bundled.
 
+### Phase 11J — AUS-SW1 baseline
+
+Fa0/1, Fa0/2, Fa0/3 and Fa0/6 were assigned to IT (10), HR (20), Finance (30) and Guest (60), respectively. VLAN 1 listed 19 ports (Fa0/4–5, Fa0/7–22 and Gi0/2). VLAN 999 had no listed ports. Po1(SU) showed both LACP members bundled on Fa0/23–24. `show port-security` returned no entries. Full link status and trunk forwarding remain to be verified.
+
 | Hostname | IPv4 address |
 |---|---|
 | hou-srv01.cannon.test | 10.10.1.66 |
