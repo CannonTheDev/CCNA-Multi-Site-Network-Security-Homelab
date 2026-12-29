@@ -529,6 +529,10 @@ AUS-IT-PC2 matched the sticky MAC on AUS-SW2 Fa0/1. It received four ping replie
 
 After `no ip dhcp snooping`, AUS-SW2 reported global snooping disabled, VLAN 10 still configured and Option 82 insertion disabled. Fa0/23 and Fa0/24 showed trusted while Po1 showed untrusted. Fa0/1 remained secure-up with zero violations. The binding count was zero before and after rollback. A DHCP trace is needed to determine whether the switch discarded a server reply.
 
+### Phase 12D — AUS-SW1 VLAN 10 binding
+
+With snooping enabled on VLAN 10, Gi0/1 trusted and Option 82 insertion disabled, AUS-SW1 learned 10.30.0.150 on Fa0/1. The MAC matched the earlier sticky entry. The lease column displayed 0 seconds. Binding persistence and client connectivity still need verification. This test does not establish why renewal failed on AUS-SW2.
+
 
 | Hostname | IPv4 address |
 |---|---|
