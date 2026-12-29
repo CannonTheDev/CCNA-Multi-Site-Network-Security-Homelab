@@ -523,7 +523,7 @@ Packet Tracer rejected `ip dhcp snooping trust` under Port-channel1 on AUS-SW2. 
 
 ### Phase 12B — VLAN 10 DHCP renewal test
 
-AUS-IT-PC2 matched the sticky MAC on AUS-SW2 Fa0/1. It received four ping replies from 198.51.100.1 before releasing its lease. Renewal failed and the IPv4 address and gateway remained 0.0.0.0. The switch settings during the test, binding table, cause and recovery remain unverified.
+AUS-IT-PC2 matched the sticky MAC on AUS-SW2 Fa0/1. It received four ping replies from 198.51.100.1 before releasing its lease. Renewal failed and the IPv4 address and gateway remained 0.0.0.0. A later renewal succeeded with 10.30.0.149/26, gateway 10.30.0.129 and DNS 10.10.1.67. All four pings to 198.51.100.1 succeeded after renewal. The client output confirms recovery but does not establish the snooping state during either attempt or the cause of the failure.
 
 
 | Hostname | IPv4 address |
