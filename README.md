@@ -535,7 +535,7 @@ With snooping enabled on VLAN 10, Gi0/1 trusted and Option 82 insertion disabled
 
 ### Phase 12E — Downstream VLAN 10 visibility
 
-AUS-SW1 learned the AUS-IT-PC2 MAC (0001.96A4.AE6D) dynamically on Po1 in VLAN 10. The snooping table still listed only AUS-IT-PC1 on Fa0/1. MAC learning confirms Layer 2 traffic from PC2 but does not establish whether DHCP renewal succeeded. PC2 renewal remains unverified under this configuration. This test does not establish why renewal failed on AUS-SW2.
+AUS-SW1 learned the AUS-IT-PC2 MAC (0001.96A4.AE6D) dynamically on Po1 in VLAN 10. The snooping table still listed only AUS-IT-PC1 on Fa0/1. MAC learning confirms Layer 2 traffic from PC2 but does not establish whether DHCP renewal succeeded. AUS-IT-PC2 subsequently renewed 10.30.0.149/26 from 10.10.1.66 with gateway 10.30.0.129 and DNS 10.10.1.67. All four post-renewal pings to 198.51.100.1 succeeded. A fresh AUS-SW1 binding table is needed to verify whether this renewal created a downstream entry. This test does not establish why renewal failed on AUS-SW2.
 
 
 | Hostname | IPv4 address |
