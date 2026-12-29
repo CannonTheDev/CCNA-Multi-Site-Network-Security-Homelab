@@ -473,7 +473,7 @@ After `shutdown` and `no shutdown`, Fa0/6 returned to `Secure-up` with port secu
 
 Po1 was active with Fa0/23 and Fa0/24 bundled via LACP. Fa0/1–6 belonged to VLANs 10, 20, 30, 40, 50 and 60 respectively. Fa0/7–22 and Gi0/1–2 belonged to VLAN 1. VLAN 999 had no listed ports. `show port-security` returned no entries. Fa0/1–6 were connected and all 18 ports in VLAN 1 showed `notconnect`. Po1 was the only listed 802.1Q trunk, with native VLAN 1 and VLANs 10, 20, 30, 40, 50, 60 and 99 allowed and active. The spanning-tree forwarding list was outside the capture.
 
-After hardening, Fa0/1–6 each showed one SecureSticky address, a limit of one, shutdown enforcement and zero violations. Fa0/7–20 were disabled in VLAN 999. Po1 remained connected as a trunk. Post-change verification of Fa0/21–22, Gi0/1–2 and LACP member status is pending.
+After hardening, Fa0/1–6 each showed one SecureSticky address, a limit of one, shutdown enforcement and zero violations. All 18 unused ports (Fa0/7–22 and Gi0/1–2) were disabled in VLAN 999. VLAN 1 had no listed access ports. All six endpoints remained connected. The trunk remained active as `Po1(SU)` with both LACP members bundled, `Fa0/23(P)` and `Fa0/24(P)`.
 
 | Hostname | IPv4 address |
 |---|---|
