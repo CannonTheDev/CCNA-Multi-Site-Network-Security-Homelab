@@ -497,7 +497,24 @@ The initial post-change check showed a one-address limit, shutdown enforcement, 
 
 Fa0/1–3 and Fa0/6 were connected in VLANs 10, 20, 30 and 60 respectively. All 20 unused ports (Fa0/4–5, Fa0/7–22 and Gi0/1–2) showed `notconnect` in VLAN 1. Po1 was the only 802.1Q trunk, forwarding VLANs 10, 20, 30, 60 and 99 with native VLAN 1. Both LACP members (Fa0/23–24) were bundled. VLAN 999 was empty and `show port-security` returned no entries.
 
-After hardening, Fa0/1–3 and Fa0/6 each showed one SecureSticky address, a one-address maximum, shutdown enforcement and zero violations. Fa0/4–5 and Fa0/7–20 were disabled in VLAN 999 (16 ports). Po1(SU) retained both LACP members, Fa0/23(P) and Fa0/24(P), and forwarded VLANs 10, 20, 30, 60 and 99. Only the post-change port states for Fa0/21–22 and Gi0/1–2 remain to be checked.
+After hardening, Fa0/1–3 and Fa0/6 each showed one SecureSticky address, a one-address maximum, shutdown enforcement and zero violations. All 20 unused ports (Fa0/4–5, Fa0/7–22 and Gi0/1–2) were disabled in VLAN 999. Po1(SU) retained both LACP members, Fa0/23(P) and Fa0/24(P), and forwarded VLANs 10, 20, 30, 60 and 99.
+
+### Phase 11 — Six-switch verification
+
+| Switch | Ports with one sticky MAC | Disabled ports in VLAN 999 |
+|---|---:|---:|
+| HOU-SW1 | 6 | 17 |
+| HOU-SW2 | 6 | 18 |
+| DAL-SW1 | 3 | 20 |
+| DAL-SW2 | 3 | 21 |
+| AUS-SW1 | 4 | 19 |
+| AUS-SW2 | 4 | 20 |
+| **Total** | **26** | **115** |
+
+The 26 endpoint ports, 115 disabled ports, 12 physical LACP member ports and three router uplinks account for all 156 physical switch ports. All three inter-switch bundles were operational. The violation and recovery test covered HOU-SW1 Fa0/6 only.
+
+The screenshots confirm startup saves on both Houston switches. Dallas and Austin saves and per-port PortFast and BPDU Guard settings still need verification.
+
 
 | Hostname | IPv4 address |
 |---|---|
