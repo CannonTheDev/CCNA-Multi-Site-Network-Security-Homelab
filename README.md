@@ -531,7 +531,7 @@ After `no ip dhcp snooping`, AUS-SW2 reported global snooping disabled, VLAN 10 
 
 ### Phase 12D — AUS-SW1 VLAN 10 binding
 
-With snooping enabled on VLAN 10, Gi0/1 trusted and Option 82 insertion disabled, AUS-SW1 learned 10.30.0.150 on Fa0/1. The MAC matched the earlier sticky entry. The lease column displayed 0 seconds. AUS-IT-PC1 matched the Fa0/1 binding by MAC and IP (10.30.0.150/26), although the port description named AUS-IT-PC2. The client reported DHCP server 10.10.1.66. Both the gateway (10.30.0.129) and simulated internet target (198.51.100.1) returned four of four replies. DNS at 10.10.1.67 resolved hou-srv01.cannon.test to 10.10.1.66. Binding persistence and downstream renewal remain to be checked. This test does not establish why renewal failed on AUS-SW2.
+With snooping enabled on VLAN 10, Gi0/1 trusted and Option 82 insertion disabled, AUS-SW1 learned 10.30.0.150 on Fa0/1. The MAC matched the earlier sticky entry. The lease column displayed 0 seconds. AUS-IT-PC1 matched the Fa0/1 binding by MAC and IP (10.30.0.150/26), although the port description named AUS-IT-PC2. The client reported DHCP server 10.10.1.66. Both the gateway (10.30.0.129) and simulated internet target (198.51.100.1) returned four of four replies. DNS at 10.10.1.67 resolved hou-srv01.cannon.test to 10.10.1.66. Four consecutive checks on AUS-SW1 each showed only the 10.30.0.150 binding on Fa0/1, with a displayed lease of 0 seconds. No downstream binding appeared. The AUS-IT-PC2 renewal result under this configuration remains unverified. This test does not establish why renewal failed on AUS-SW2.
 
 
 | Hostname | IPv4 address |
