@@ -469,6 +469,10 @@ On VLAN 60, Fa0/6 had learned the authorized guest MAC `0001.639C.3D37`. Traffic
 
 After `shutdown` and `no shutdown`, Fa0/6 returned to `Secure-up` with port security enabled and the violation counter at zero. The original guest MAC `0001.639C.3D37` appeared as SecureSticky on VLAN 60. All six access ports retained one sticky entry each. HOU-GUEST-PC1 renewed its DHCP lease (10.10.0.10/25, gateway 10.10.0.1, DNS 10.10.1.67). The first ping to 198.51.100.1 timed out and the next three received replies. The repeat test to 198.51.100.1 received all four replies (0% loss). For all four probes to HOU-SW1 (10.10.1.82), the guest gateway 10.10.0.1 returned “Destination host unreachable.” The recovered guest PC reached the simulated internet while the switch management address remained unreachable by ping.
 
+### Phase 11G — HOU-SW2 baseline
+
+Po1 was active with Fa0/23 and Fa0/24 bundled via LACP. Fa0/1–6 belonged to VLANs 10, 20, 30, 40, 50 and 60 respectively. Fa0/7–22 and Gi0/1–2 belonged to VLAN 1. VLAN 999 had no listed ports. `show port-security` returned no entries. Interface status and trunk forwarding remain to be checked.
+
 | Hostname | IPv4 address |
 |---|---|
 | hou-srv01.cannon.test | 10.10.1.66 |
