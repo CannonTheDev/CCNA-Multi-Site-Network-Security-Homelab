@@ -578,7 +578,11 @@ AUS-TEST-PC released its lease, reported DHCP request failures and showed 0.0.0.
 
 ### Phase 12N — Packet-level result
 
-After Fa0/4 trust was removed, Packet Tracer reported that AUS-SW1 dropped the DHCP Discover from AUS-TEST-PC on Fa0/5 because it found no functional trusted port for that exchange. VLAN 70 was isolated from the trusted Gi0/1 uplink. The Discover never reached the test server, so this trace confirms a client Discover drop only. Blocking a server Offer remains untested. This test does not establish why renewal failed on AUS-SW2.
+After Fa0/4 trust was removed, Packet Tracer reported that AUS-SW1 dropped the DHCP Discover from AUS-TEST-PC on Fa0/5 because it found no functional trusted port for that exchange. VLAN 70 was isolated from the trusted Gi0/1 uplink. The Discover never reached the test server, so this trace confirms a client Discover drop only. Blocking a server Offer remains untested.
+
+### Phase 12O — Austin test cleanup
+
+Fa0/4 and Fa0/5 returned to VLAN 999, disabled and untrusted. All 19 unused ports were disabled. Snooping remained enabled on VLANs 10, 20, 30 and 60 with Gi0/1 trusted and four local bindings retained. Po1 and Gi0/1 remained connected. VLAN 70 was absent from the snooping list. The cropped VLAN database output did not confirm deletion of VLAN 70. This test does not establish why renewal failed on AUS-SW2.
 
 
 | Hostname | IPv4 address |
