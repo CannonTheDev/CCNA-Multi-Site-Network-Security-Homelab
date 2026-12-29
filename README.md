@@ -541,7 +541,7 @@ AUS-SW1 learned the AUS-IT-PC2 MAC (0001.96A4.AE6D) dynamically on Po1 in VLAN 1
 
 The visible events at 0.666–0.671 seconds show DHCP traffic from AUS-IT-PC2 through AUS-SW2, AUS-SW1, AUS-R1 and HOU-R1 to HOU-SW1. The next capture showed DHCP arrivals from HOU-SW1 at HOU-SRV01 at 0.672 and 0.674 seconds. The inbound PDU at HOU-SRV01 displayed source 10.30.0.129 (Austin VLAN 10 gateway), destination 10.10.1.66 and UDP ports 68 to 67. The relay agent field was 10.30.0.129. Both the client hardware address and client identifier matched AUS-IT-PC2 (0001.96A4.AE6D), confirming delivery of its relayed packet to Houston. Layer 7 identified a DHCP Discover from AUS-IT-PC2. HOU-SRV01 found no existing server lease for the client and located an available pool address. The trace has not yet confirmed an Offer, Request or ACK for this exchange.
 
-A later client check showed two completed renewals on AUS-IT-PC2 with 10.30.0.147/26, gateway 10.30.0.129, DHCP server 10.10.1.66 and DNS 10.10.1.67. All four pings to 198.51.100.1 succeeded. The next AUS-SW1 binding check should match MAC 0001.96A4.AE6D to 10.30.0.147. This test does not establish why renewal failed on AUS-SW2.
+A later client check showed two completed renewals on AUS-IT-PC2 with 10.30.0.147/26, gateway 10.30.0.129, DHCP server 10.10.1.66 and DNS 10.10.1.67. All four pings to 198.51.100.1 succeeded. The follow-up AUS-SW1 table still listed only PC1 (10.30.0.150 on Fa0/1). No entry appeared for PC2 (0001.96A4.AE6D, 10.30.0.147). Client connectivity recovered, but downstream binding coverage remains incomplete. This test does not establish why renewal failed on AUS-SW2.
 
 
 | Hostname | IPv4 address |
