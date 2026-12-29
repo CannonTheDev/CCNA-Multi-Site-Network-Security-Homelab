@@ -539,7 +539,7 @@ AUS-SW1 learned the AUS-IT-PC2 MAC (0001.96A4.AE6D) dynamically on Po1 in VLAN 1
 
 ### Phase 12F — Partial DHCP trace
 
-The visible events at 0.666–0.671 seconds show DHCP traffic from AUS-IT-PC2 through AUS-SW2, AUS-SW1, AUS-R1 and HOU-R1 to HOU-SW1. The visible rows do not identify DHCP message types or confirm server receipt or a returning ACK. This test does not establish why renewal failed on AUS-SW2.
+The visible events at 0.666–0.671 seconds show DHCP traffic from AUS-IT-PC2 through AUS-SW2, AUS-SW1, AUS-R1 and HOU-R1 to HOU-SW1. The next capture showed DHCP arrivals from HOU-SW1 at HOU-SRV01 at 0.672 and 0.674 seconds. The visible rows do not identify the message types or show a server reply. This test does not establish why renewal failed on AUS-SW2.
 
 
 | Hostname | IPv4 address |
