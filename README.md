@@ -475,6 +475,10 @@ Po1 was active with Fa0/23 and Fa0/24 bundled via LACP. Fa0/1–6 belonged to VL
 
 After hardening, Fa0/1–6 each showed one SecureSticky address, a limit of one, shutdown enforcement and zero violations. All 18 unused ports (Fa0/7–22 and Gi0/1–2) were disabled in VLAN 999. VLAN 1 had no listed access ports. All six endpoints remained connected. The trunk remained active as `Po1(SU)` with both LACP members bundled, `Fa0/23(P)` and `Fa0/24(P)`. HOU-SW2 confirmed the startup configuration save with `[OK]`.
 
+### Phase 11H — DAL-SW1 baseline
+
+Fa0/1, Fa0/2 and Fa0/6 were assigned to IT (10), HR (20) and Guest (60), respectively. Fa0/3–5, Fa0/7–22 and Gi0/2 were in VLAN 1. VLAN 999 had no listed members. LACP showed `Po1(SU)` with `Fa0/23(P)` and `Fa0/24(P)`. `show port-security` returned no entries. Full interface status and trunk output remain to be verified.
+
 | Hostname | IPv4 address |
 |---|---|
 | hou-srv01.cannon.test | 10.10.1.66 |
