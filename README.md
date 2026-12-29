@@ -477,7 +477,7 @@ After hardening, Fa0/1–6 each showed one SecureSticky address, a limit of one,
 
 ### Phase 11H — DAL-SW1 baseline
 
-Fa0/1, Fa0/2 and Fa0/6 were assigned to IT (10), HR (20) and Guest (60), respectively. Fa0/3–5, Fa0/7–22 and Gi0/2 were in VLAN 1. VLAN 999 had no listed members. LACP showed `Po1(SU)` with `Fa0/23(P)` and `Fa0/24(P)`. `show port-security` returned no entries. Full interface status and trunk output remain to be verified.
+Fa0/1, Fa0/2 and Fa0/6 were assigned to IT (10), HR (20) and Guest (60), respectively. Fa0/3–5, Fa0/7–22 and Gi0/2 were in VLAN 1. VLAN 999 had no listed members. LACP showed `Po1(SU)` with `Fa0/23(P)` and `Fa0/24(P)`. `show port-security` returned no entries. Fa0/1, Fa0/2 and Fa0/6 were connected. All 20 VLAN 1 access ports showed `notconnect`. Both Po1 and Gi0/1 (DAL-R1) were 802.1Q trunks with native VLAN 1, forwarding VLANs 10, 20, 60 and 99.
 
 | Hostname | IPv4 address |
 |---|---|
