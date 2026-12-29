@@ -560,7 +560,11 @@ AUS-SW1 listed four local bindings. Each lease displayed 0 seconds. No downstrea
 | 30 Finance | Fa0/3 | 10.30.0.230 |
 | 60 Guest | Fa0/6 | 10.30.0.10 |
 
-Client renewal and ping results for HR, Finance and Guest remain unconfirmed. This test does not establish why renewal failed on AUS-SW2.
+The operator confirmed successful renewals and pings to 198.51.100.1 on all six HR, Finance and Guest PCs. Together with both IT clients, all eight Austin PCs passed connectivity checks. Only the four local bindings were visible on AUS-SW1.
+
+### Phase 12J — Isolated DHCP test setup
+
+AUS-ROGUE-DHCP and AUS-TEST-PC were cabled to AUS-SW1 with both links down. Port mapping, test VLAN isolation, baseline lease and snooping enforcement remain to be verified. This test does not establish why renewal failed on AUS-SW2.
 
 
 | Hostname | IPv4 address |
