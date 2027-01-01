@@ -590,7 +590,9 @@ DAL-SW1 listed no snooping VLANs, no trusted interfaces and zero bindings. Optio
 
 ### Phase 12Q — Dallas snooping verification
 
-DAL-SW1 showed snooping enabled on VLANs 10, 20 and 60 with Option 82 insertion disabled. Gi0/1 was trusted. Fa0/1, Fa0/2, Fa0/6 and Po1 were untrusted. The three local bindings were 10.20.0.133 (Fa0/1), 10.20.0.165 (Fa0/2) and 10.20.0.10 (Fa0/6). All displayed zero lease seconds. No Po1 binding was listed. Client connectivity and current downstream leases remain unverified. This test does not establish why renewal failed on AUS-SW2.
+DAL-SW1 showed snooping enabled on VLANs 10, 20 and 60 with Option 82 insertion disabled. Gi0/1 was trusted. Fa0/1, Fa0/2, Fa0/6 and Po1 were untrusted. The three local bindings were 10.20.0.133 (Fa0/1), 10.20.0.165 (Fa0/2) and 10.20.0.10 (Fa0/6). All displayed zero lease seconds. No Po1 binding was listed. Client connectivity and current downstream leases remain unverified.
+
+DAL-SW2 logged Po1 going down and back up. A subsequent trunk snapshot listed VLANs 10, 20, 60 and 99 as allowed and active but none forwarding and unpruned. DHCP snooping was disabled on DAL-SW2 and all three secured ports showed zero violations. A follow-up check is needed to distinguish transient spanning-tree convergence from a persistent forwarding issue. This test does not establish why renewal failed on AUS-SW2.
 
 
 | Hostname | IPv4 address |
