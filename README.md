@@ -586,7 +586,11 @@ Fa0/4 and Fa0/5 returned to VLAN 999, disabled and untrusted. All 19 unused port
 
 ### Phase 12P — Dallas DHCP snooping baseline
 
-DAL-SW1 listed no snooping VLANs, no trusted interfaces and zero bindings. Option 82 insertion was enabled. Gi0/1 and Po1 forwarded VLANs 10, 20, 60 and 99. Po1(SU) had Fa0/23 and Fa0/24 bundled via LACP. Local access ports were Fa0/1 (IT), Fa0/2 (HR) and Fa0/6 (Guest). This test does not establish why renewal failed on AUS-SW2.
+DAL-SW1 listed no snooping VLANs, no trusted interfaces and zero bindings. Option 82 insertion was enabled. Gi0/1 and Po1 forwarded VLANs 10, 20, 60 and 99. Po1(SU) had Fa0/23 and Fa0/24 bundled via LACP. Local access ports were Fa0/1 (IT), Fa0/2 (HR) and Fa0/6 (Guest).
+
+### Phase 12Q — Dallas snooping verification
+
+DAL-SW1 showed snooping enabled on VLANs 10, 20 and 60 with Option 82 insertion disabled. Gi0/1 was trusted. Fa0/1, Fa0/2, Fa0/6 and Po1 were untrusted. The three local bindings were 10.20.0.133 (Fa0/1), 10.20.0.165 (Fa0/2) and 10.20.0.10 (Fa0/6). All displayed zero lease seconds. No Po1 binding was listed. Client connectivity and current downstream leases remain unverified. This test does not establish why renewal failed on AUS-SW2.
 
 
 | Hostname | IPv4 address |
