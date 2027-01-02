@@ -604,7 +604,19 @@ HOU-SW1 reported DHCP snooping enabled on VLAN 10 only, with Option 82 insertion
 
 ### Phase 12T — Houston workstation VLAN expansion
 
-HOU-SW1 confirmed DHCP snooping on VLANs 10, 20, 30, 40 and 60. Fa0/5 and Gi0/1 remained trusted, Fa0/1 and Po1 were untrusted, and Option 82 insertion remained disabled. HR, Finance, NOC and Guest renewals, reachability and post-expansion bindings remain to be verified. This test does not establish why renewal failed on AUS-SW2.
+HOU-SW1 confirmed DHCP snooping on VLANs 10, 20, 30, 40 and 60. Fa0/5 and Gi0/1 remained trusted, Fa0/1 and Po1 were untrusted, and Option 82 insertion remained disabled. 
+
+### Phase 12U — Houston binding verification
+
+HOU-SW1 listed all five local workstation bindings. Each lease displayed zero seconds. No Po1 entry appeared. Client renewal and ping results for the eight HR, Finance, NOC and Guest PCs remain unconfirmed.
+
+| VLAN | Interface | IPv4 address |
+|---|---|---|
+| 10 IT | Fa0/1 | 10.10.0.141 |
+| 20 HR | Fa0/2 | 10.10.1.5 |
+| 30 Finance | Fa0/3 | 10.10.1.37 |
+| 40 NOC | Fa0/4 | 10.10.0.200 |
+| 60 Guest | Fa0/6 | 10.10.0.10 | This test does not establish why renewal failed on AUS-SW2.
 
 
 | Hostname | IPv4 address |
