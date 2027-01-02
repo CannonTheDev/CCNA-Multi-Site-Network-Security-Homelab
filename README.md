@@ -596,7 +596,11 @@ DAL-SW2 logged Po1 going down and back up. A subsequent trunk snapshot listed VL
 
 ### Phase 12R — Houston DHCP snooping baseline
 
-HOU-SW1 showed Fa0/5 (HOU-SRV01) connected in VLAN 50, Po1(SU) with Fa0/23(P) and Fa0/24(P) bundled via LACP, and zero DHCP snooping bindings. DHCP snooping was disabled globally with no VLANs configured and Option 82 insertion enabled. Po1 and Gi0/1 were 802.1Q trunks using native VLAN 1 and forwarding VLANs 10, 20, 30, 40, 50, 60 and 99. This test does not establish why renewal failed on AUS-SW2.
+HOU-SW1 showed Fa0/5 (HOU-SRV01) connected in VLAN 50, Po1(SU) with Fa0/23(P) and Fa0/24(P) bundled via LACP, and zero DHCP snooping bindings. DHCP snooping was disabled globally with no VLANs configured and Option 82 insertion enabled. Po1 and Gi0/1 were 802.1Q trunks using native VLAN 1 and forwarding VLANs 10, 20, 30, 40, 50, 60 and 99.
+
+### Phase 12S — Houston VLAN 10 pilot
+
+HOU-SW1 reported DHCP snooping enabled on VLAN 10 only, with Option 82 insertion disabled and Fa0/5 and Gi0/1 trusted. The sole binding was 10.10.0.141 on Fa0/1, matching the earlier sticky MAC. The lease column displayed zero seconds. No downstream binding appeared. Both IT client renewal and connectivity checks remain to be confirmed. This test does not establish why renewal failed on AUS-SW2.
 
 
 | Hostname | IPv4 address |
